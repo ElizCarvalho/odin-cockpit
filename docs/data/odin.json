@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-28T22:05:42.267Z",
- "updatedAt": 1795903306118,
+ "exportedAt": "2026-11-28T23:48:44.924Z",
+ "updatedAt": 1795909479432,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -1831,6 +1831,22 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795837263705
+  },
+  {
+   "id": "AMCcUg86Ufjde2kyWIJl",
+   "date": "2026-11-28",
+   "time": "20:44",
+   "kind": "urina",
+   "details": {
+    "como": "com escape",
+    "cor": "amarelo",
+    "quantidade": "bastante"
+   },
+   "text": "Xixi com escape, amarelo, bastante.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795909478095
   },
   {
    "id": "B0jB0bfm9YSohBNz1Gvi",
