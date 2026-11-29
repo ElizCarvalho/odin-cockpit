@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T00:30:52.228Z",
- "updatedAt": 1795911972091,
+ "exportedAt": "2026-11-29T00:44:58.539Z",
+ "updatedAt": 1795912808557,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5440,6 +5440,18 @@
    "_at": 1795323807931
   },
   {
+   "id": "9uJegYmOYWKQCyoTu0HJ",
+   "date": "2026-11-28",
+   "time": "21:39",
+   "food": true,
+   "note": "Ração seca Fórmula Natural Fresh Meat Sênior · Jantar",
+   "foodId": "racao",
+   "food_g": 75.2,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795912807304
+  },
+  {
    "id": "A7OWhtz41xoA2EA6jSv7",
    "date": "2026-11-24",
    "time": "10:36",
@@ -6014,6 +6026,18 @@
    "_by": "[removido]",
    "_at": 1795228835559,
    "_byName": "a tutora"
+  },
+  {
+   "id": "PhIR93bhvZD3MxbzuuT4",
+   "date": "2026-11-28",
+   "time": "21:39",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida) · Jantar",
+   "foodId": "fnrecup",
+   "food_g": 79.3,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795912807248
   },
   {
    "id": "Pog2uDN3A2COmY9S5TVK",
@@ -8306,6 +8330,18 @@
    "_by": "[removido]",
    "_at": 1795228835559,
    "_byName": "a tutora"
+  },
+  {
+   "id": "yOQANpVsMQBgD9lj0ZBt",
+   "date": "2026-11-28",
+   "time": "21:39",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida)",
+   "foodId": "fnrecup",
+   "food_g": 96.1,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795912751092
   },
   {
    "id": "yhBZxdwPhUySSMc6okeU",
