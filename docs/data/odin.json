@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T01:14:29.571Z",
- "updatedAt": 1795914558326,
+ "exportedAt": "2026-11-29T02:52:03.980Z",
+ "updatedAt": 1795920473956,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -2385,6 +2385,22 @@
    "_by": "[removido]",
    "_at": 1795228835061,
    "_byName": "a tutora"
+  },
+  {
+   "id": "YJ94kljxpdQ2jilieue6",
+   "date": "2026-11-28",
+   "time": "23:47",
+   "kind": "urina",
+   "details": {
+    "como": "na sonda",
+    "cor": "clarinho",
+    "quantidade": "pouco"
+   },
+   "text": "Xixi na sonda, clarinho, pouco.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795920472699
   },
   {
    "id": "YiT1vOzfX81T9eGu9eXD",
