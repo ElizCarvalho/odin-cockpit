@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T20:42:49.437Z",
- "updatedAt": 1795984711332,
+ "exportedAt": "2026-11-29T20:56:44.758Z",
+ "updatedAt": 1795985529891,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -3417,6 +3417,11 @@
    "createdAt": 1795606893633
   },
   {
+   "id": "MVhx8ipSu0F0SVAL9wOU",
+   "text": "## ✅ Pontos positivos\n- **Anemia segurando:** o hematócrito (% de sangue ocupado por glóbulos vermelhos) saiu de 12,2% em 08/11 e ficou em 26–30% depois da transfusão, sem precisar de outra.\n- **Peso subindo:** de 17,5 kg (17/11) pra ~21 kg agora.\n- **Comendo bem:** calorias acima da meta na maioria dos dias.\n- **Febre diminuindo:** a máxima caiu de 39,8 °C (23/11) pra 38,9 °C ontem.\n- **Fezes firmes** desde 19/11, e glicemia normal.\n- **Cinomose:** o PCR na urina (16/11) não detectou vírus. Sem convulsão registrada.\n- **Primeiro xixi espontâneo** em 29/11.\n\n## ⚠️ Pontos de preocupação\n- **Infecção urinária resistente:** a cultura achou *Proteus mirabilis* ESBL, uma bactéria que resiste a muitos antibióticos, inclusive à ceftriaxona. A urina de 21/11 também mostrava muita bactéria e leucócitos. Observe urina turva, com cheiro forte ou sangue, febre ou dor ao mexer na barriga. Se não urinar ou a febre voltar, **ligue pra clínica logo**.\n- **Anemia ainda frágil:** em 18/11 os reticulócitos (células novas da medula) estavam muito baixos, e o último hemograma é de 21/11. Gengiva branca, moleza ou fraqueza = **falar com a equipe na hora**.\n- **Escaras no quadril:** acompanhe vermelhidão, secreção, mau cheiro ou moscas, e chame a clínica se piorarem.\n- **Fenobarbital baixo (6,3 em 16/11):** a clínica não tinha comprimidos suficientes. Convulsão ou espasmo diferente = **emergência**.\n- **Água:** ontem ficou abaixo da meta (1298 mL). Hidratação ajuda a bexiga.\n- **Leucócitos altos em 21/11** (26 mil) e febre: sinal de inflamação/infecção ativa.\n- **Remédios:** 4 pulados na semana.\n\n## O que mudou\n- Xixi espontâneo pela primeira vez, e febre menor ao longo da semana.\n- O peso subiu (20 → 21 kg).\n- Sorologia de 21/11: IgM positivo pra cinomose e parvovírus (indica contato recente); as fezes seguem normais.\n- A cultura de urina mostrou a resistência. Vale ver o que a infectologista decidiu.\n\n## Perguntas pra levar à vet\n- Com a **bactéria ESBL**, o tratamento atual cobre? Precisa de nova urina, e coletada como?\n- Quando **repetir hemograma com reticulócitos**? Qual limite pra chamar de urgência?\n- Repetir a **dosagem de fenobarbital** agora que o estoque normalizou?\n- Como cuidar das **escaras**? Precisa de colchão ou rotina diferente?\n- Ele já consegue esvaziar a bexiga sozinho, ou ainda precisa de alívio?",
+   "createdAt": 1795985528290
+  },
+  {
    "id": "MlP4kw2uAoeyk4yLIp28",
    "text": "## O que mudou\n- **Peso 17,5 kg** (balança de casa). Na alta ontem constava 18,87 kg. Balanças diferentes não se comparam bem, então a queda de ~1,4 kg em um dia provavelmente é em parte diferença de balança.\n- **Temperatura 38,1 °C**: normal, sem febre. É mais baixa que as de 07/11 (38,8) e 14/11 (38,4), mas todas estão dentro da faixa normal. Bom sinal, já que ele teve vários episódios de febre antes.\n\n## Tendência geral\n- O peso vem caindo desde setembro: **27 kg → ~24 → ~21 → ~18 → 17,5 kg**. Isso é perda grande, e boa parte é massa muscular, o que bate com o que você já observava.\n- Em compensação, ele está comendo sozinho e sem febre. Isso é o que dá base pra recuperar peso.\n- O hematócrito (volume de glóbulos vermelhos) já tinha caído de 29,8% para 26% em 16/11, e a vet amiga acha que parte disso pode ser da coleta. O hemograma de hoje com reticulócitos vai esclarecer. Ele não depende desses dois dados novos.\n\n## Perguntas pra levar à vet\n- Como pesar sempre do mesmo jeito (mesma balança, mesmo horário) pra acompanhar a perda de forma confiável?\n- Ele precisa de um plano de calorias e proteína pra recuperar massa? Quanto ele deveria comer por dia?\n- Com diarreia líquida e fezes escuras nos últimos dias, o risco de desidratação e de perder mais peso aumenta? O que devo observar?\n- Quando devo repetir o hemograma, e quais sinais (gengiva branca, moleza) pedem contato imediato?\n\n**Se a diarreia continuar, ele parar de comer ou a gengiva ficar pálida, fale com a equipe logo.**",
    "createdAt": 1794960669443
@@ -5437,6 +5442,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795711350063
+  },
+  {
+   "id": "89TNuEF5ETFJ7oWdSkzf",
+   "date": "2026-11-29",
+   "time": "17:46",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795985418820
   },
   {
    "id": "89tbLgpxZ8c6sdd2DoQK",
