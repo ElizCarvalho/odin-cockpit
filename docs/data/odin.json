@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T14:28:45.670Z",
- "updatedAt": 1795962278068,
+ "exportedAt": "2026-11-29T16:21:43.480Z",
+ "updatedAt": 1795969060474,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -6881,6 +6881,16 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795957551219
+  },
+  {
+   "id": "jCXULBph5waUpCKAktAa",
+   "date": "2026-11-29",
+   "time": "13:16",
+   "temp": 37.3,
+   "note": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795969059111
   },
   {
    "id": "jJFkmBlFI4P8O5fK5U2g",
