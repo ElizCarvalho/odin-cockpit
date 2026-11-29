@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T16:35:02.173Z",
- "updatedAt": 1795969804151,
+ "exportedAt": "2026-11-29T16:53:47.380Z",
+ "updatedAt": 1795970957008,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5625,6 +5625,18 @@
    "_at": 1795800038401
   },
   {
+   "id": "E2QDXRg8RCdy3cAPI6fV",
+   "date": "2026-11-29",
+   "time": "13:34",
+   "food": true,
+   "note": "Comida caseira (carne, chuchu, batata, cenoura, inhame) · Almoço",
+   "foodId": "caseira_mx22qibk",
+   "food_g": 730,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795970955758
+  },
+  {
    "id": "E7zO3M9laowyoUxVHaBX",
    "date": "2026-11-21",
    "time": "13:12",
@@ -8687,6 +8699,20 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795881716604
+  },
+  {
+   "id": "caseira_mx22qibk",
+   "name": "Comida caseira (carne, chuchu, batata, cenoura, inhame)",
+   "kind": "comida",
+   "unit": "g",
+   "kcal100": 117.5,
+   "water": 0.72,
+   "est": true,
+   "src": "estimado pela IA: Carne bovina cozida 200 g/438 kcal · Chuchu cozido 100 g/19 kcal · Batata cozida 100 g/52 kcal · Cenoura cozida 80 g/24 kcal · Inhame cozido 120 g/116 kcal · Creme de milho (2 colheres de sopa) 24 g/84 kcal",
+   "receita": "200 g de carne 400 g de legumes e os legumes são chuchu pequeno batata pequena cenoura pequena inhame médio duas colheres de creme de milho",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795970955585
   },
   {
    "id": "cha",
