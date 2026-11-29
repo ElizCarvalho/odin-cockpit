@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T16:53:47.380Z",
- "updatedAt": 1795970957008,
+ "exportedAt": "2026-11-29T18:32:40.802Z",
+ "updatedAt": 1795976898347,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -2197,6 +2197,22 @@
    "_byName": "a tutora"
   },
   {
+   "id": "PwMk5oOn5pUZU6ehzq2X",
+   "date": "2026-11-29",
+   "time": "15:27",
+   "kind": "urina",
+   "details": {
+    "como": "espontâneo",
+    "cor": "clarinho",
+    "quantidade": "bastante"
+   },
+   "text": "Xixi espontâneo, clarinho, bastante.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795976851578
+  },
+  {
    "id": "QMN1DQP9o7ZXJ2e3l2vB",
    "date": "2026-11-19",
    "time": null,
@@ -3296,6 +3312,21 @@
    "_by": "[removido]",
    "_at": 1795228835062,
    "_byName": "a tutora"
+  },
+  {
+   "id": "ydJ8KrVmxxMOCeIgAaXp",
+   "date": "2026-11-29",
+   "time": "15:27",
+   "kind": "fezes",
+   "details": {
+    "consistencia": "normal (firme)",
+    "cor": "marrom"
+   },
+   "text": "Fezes normal (firme), marrom.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795976844550
   },
   {
    "id": "yswsejjHsp00OlZYiuuY",
@@ -6450,6 +6481,16 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795287825309
+  },
+  {
+   "id": "WFywaOk8G9zS56f6Slss",
+   "date": "2026-11-29",
+   "time": "15:27",
+   "temp": 38.1,
+   "note": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795976896947
   },
   {
    "id": "WOvuSRJUDZeH5TlREbMi",
