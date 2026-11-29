@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-29T16:21:43.480Z",
- "updatedAt": 1795969060474,
+ "exportedAt": "2026-11-29T16:35:02.173Z",
+ "updatedAt": 1795969804151,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5712,6 +5712,18 @@
    "_at": 1795619118817
   },
   {
+   "id": "FrWFoDgPN8CvwWoYMOCO",
+   "date": "2026-11-29",
+   "time": "13:29",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida)",
+   "foodId": "fnrecup",
+   "food_g": 98.6,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795969758525
+  },
+  {
    "id": "Ge7bRD7qPmlOdlcS2nC3",
    "date": "2026-11-22",
    "time": "22:42",
@@ -5839,6 +5851,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795749684555
+  },
+  {
+   "id": "IuHDBImwkOFsgEpc2rWk",
+   "date": "2026-11-29",
+   "time": "13:25",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795969505030
   },
   {
    "id": "JfJczptnNzVYLWsiLThN",
@@ -6622,6 +6645,18 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795398524369
+  },
+  {
+   "id": "c0q26bkL85tvzHVr2UjD",
+   "date": "2026-11-29",
+   "time": "13:29",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida)",
+   "foodId": "fnrecup",
+   "food_g": 65.5,
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1795969802901
   },
   {
    "id": "c20261117-0031-petisco",
