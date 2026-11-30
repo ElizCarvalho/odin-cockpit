@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-11-30T13:40:08.620Z",
- "updatedAt": 1796045742082,
+ "exportedAt": "2026-11-30T14:53:45.881Z",
+ "updatedAt": 1796050428836,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5326,6 +5326,16 @@
    "_at": 1795293130589
   },
   {
+   "id": "4Fd29EQ8clZmTug40rdb",
+   "date": "2026-11-30",
+   "time": "11:53",
+   "temp": 37.8,
+   "note": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796050427480
+  },
+  {
    "id": "4MFQ7Jh7fn72jlAPbO3y",
    "date": "2026-11-30",
    "time": "01:00",
@@ -5716,6 +5726,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795309857893
+  },
+  {
+   "id": "Cx5wqV2C7pP6dbxRynq4",
+   "date": "2026-11-30",
+   "time": "11:31",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796050171902
   },
   {
    "id": "DaUaX5zEuoS4WvlwxdLb",
