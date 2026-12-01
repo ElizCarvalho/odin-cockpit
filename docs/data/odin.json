@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T14:24:52.568Z",
- "updatedAt": 1796134803828,
+ "exportedAt": "2026-12-01T16:01:03.989Z",
+ "updatedAt": 1796140594791,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5699,6 +5699,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795912807304
+  },
+  {
+   "id": "A1azmvQgoVOPcuijtJ4g",
+   "date": "2026-12-01",
+   "time": "12:56",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796140593265
   },
   {
    "id": "A7OWhtz41xoA2EA6jSv7",
