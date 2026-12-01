@@ -1,5 +1,5 @@
 {
- "exportedAt": "2026-12-01T10:53:05.526Z",
+ "exportedAt": "2026-12-01T13:04:58.593Z",
  "updatedAt": 1796122099577,
  "exams": [
   {
@@ -4557,15 +4557,15 @@
    "dose": "3/4 de comprimido de 100 mg (75 mg) VO a cada 12h (9h e 21h), uso contínuo",
    "end": null,
    "endEstimated": false,
-   "name": "Gardenal 100 mg",
    "purpose": "convulsões",
    "start": "2026-09-20",
    "notes": "Dose atual desde 29/10 (receita de alta da Tododoy, alternativa ao Convless 4 mL a cada 12h). Antes: 22/09, Gardenal gotas 40 mg/mL, 1,5 mL após crise; depois 1 e 1/4 cp de 50 mg (62,5 mg) a cada 12h (receita de 25/09). Dosagem no sangue em 06/10: 21,2 (dentro da faixa); nova dosagem coletada em 16/11. Na alta da Rio Vet (16/11) só veio 1 comprimido; em 17/11 a tutora conseguiu comprar: 89 comprimidos em estoque (29 na caixa aberta + 2 caixas de 30).",
    "form": "comprimido",
    "kind": "med",
    "_by": "[removido]",
-   "_at": 1795228835366,
-   "_byName": "a tutora"
+   "_byName": "a tutora",
+   "_at": 1796129906584,
+   "name": "Fenobarbital 100 mg"
   },
   {
    "id": "imunes20261029",
