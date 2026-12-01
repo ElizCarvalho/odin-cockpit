@@ -143,6 +143,24 @@ Then('o remédio que eu deixei de fora aparece como pulado nas últimas 48 horas
 Then('o lembrete da manhã sai da lista do que está pendente agora', async function () {
   await expect(this.hoje.lembrete(MASSA.blocoManha)).toHaveCount(0)
 })
+When('eu abro o lembrete da manhã', async function () {
+  await this.abrir()
+  await expect(this.hoje.lembrete(MASSA.blocoManha)).toBeVisible()
+})
+Then('nenhum remédio vem marcado como dado', async function () {
+  await expect(this.hoje.lembrete(MASSA.blocoManha).getByRole('checkbox').first()).toBeVisible()
+  await expect(this.hoje.itensMarcados(MASSA.blocoManha)).toHaveCount(0)
+})
+When('eu confirmo o lembrete da manhã sem marcar nenhum remédio', async function () {
+  await this.abrir()
+  await this.hoje.confirmarSemMarcar(MASSA.blocoManha)
+})
+Then('o app me pede pra marcar o que eu dei', async function () {
+  await expect(this.hoje.lembrete(MASSA.blocoManha)).toContainText('marque o que você deu')
+})
+Then('o lembrete da manhã continua pendente', async function () {
+  await expect(this.hoje.lembrete(MASSA.blocoManha)).toHaveCount(1)
+})
 Given('que eu pulei um remédio no lembrete da manhã', async function () {
   await this.abrir()
   await this.hoje.confirmarBloco(MASSA.blocoManha, MASSA.outroRemedio)

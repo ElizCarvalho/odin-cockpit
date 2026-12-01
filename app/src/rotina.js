@@ -100,8 +100,10 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     }
     if (Array.isArray(n.items) && n.items.length) {
       // bloco: um registro por remédio, marcado como dado ou pulado
+      // os itens começam desmarcados: quem dá marca o que deu. Com um item só, "Dei" já vale por ele.
       const given = new Set(form && !skipped ? [...form.querySelectorAll('[name=it]:checked')].map(x => +x.value) : []);
-      if (!n.id && !given.size) throw new Error('marque pelo menos um');
+      if (!skipped && !given.size && n.items.length === 1) given.add(0);
+      if (!skipped && !given.size) throw new Error(n.id ? 'marque o que você deu (ou toque em Pulei)' : 'marque pelo menos um');
       for (const [i, it] of n.items.entries()) {
         if (!n.id && !given.has(i)) continue; // registro avulso: só o que foi dado
         await fb.fs.collection('rotina_log').add({ ...base, kind: 'med', label: it.name + (it.dose ? ' · ' + it.dose : ''), medId: it.medId || null, note, status: given.has(i) ? 'done' : 'skipped', block: n.label || '' });
@@ -217,7 +219,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     let f = '';
     if (n.kind === 'consulta') return `<form class="vform rForm" data-n="${esc(n.id || '')}"><p class="muted" style="grid-column:1/-1;margin:0">${esc(n.note || '')}</p><div class="row"><button type="submit">Ok</button></div></form>`;
     if (n.kind === 'compra') return `<form class="vform rForm" data-n="${esc(n.id || '')}"><p class="muted" style="grid-column:1/-1;margin:0">${esc(n.note || '')}. Quando comprar, atualize o estoque em Mais → Estoque.</p><div class="row"><button type="submit">Ok, visto</button></div></form>`;
-    if (Array.isArray(n.items) && n.items.length) f = `<div class="rItems">${n.items.map((it, i) => `<label class="chk"><input type="checkbox" name="it" value="${i}"${n.free ? '' : ' checked'}> ${ic({ kind: 'med', medId: it.medId, label: it.name })}<span><b>${esc(it.name)}</b>${it.dose ? ' <span class="muted">' + esc(it.dose) + '</span>' : ''}</span></label>`).join('')}</div>`;
+    if (Array.isArray(n.items) && n.items.length) f = `<div class="rItems">${n.items.map((it, i) => `<label class="chk"><input type="checkbox" name="it" value="${i}"> ${ic({ kind: 'med', medId: it.medId, label: it.name })}<span><b>${esc(it.name)}</b>${it.dose ? ' <span class="muted">' + esc(it.dose) + '</span>' : ''}</span></label>`).join('')}</div>`;
     else if (n.kind === 'agua') f = `<label>Bebida${sel('fid', foodOpts().filter(x => x.kind === 'bebida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name]))}</label><label>Quanto (mL)<input type="text" name="v" inputmode="decimal" required placeholder="ex.: 150"></label>`;
     else if (n.kind === 'comida' && Array.isArray(n.meal) && n.meal.length) {
       const comidas = foodOpts().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' }));

@@ -29,8 +29,15 @@ export class Hoje {
   }
   async confirmarBloco(nome, deixarDeFora) {
     const l = this.lembrete(nome)
-    if (deixarDeFora) await l.getByRole('checkbox', { name: new RegExp('^' + deixarDeFora) }).uncheck()
+    for (const c of await l.getByRole('checkbox').all()) {
+      const nome = (await c.evaluate(e => e.closest('label').innerText)).trim()
+      if (!deixarDeFora || !nome.startsWith(deixarDeFora)) await c.check()
+    }
     await l.getByRole('button', { name: /^Dei/ }).click()
+  }
+  itensMarcados(nome) { return this.lembrete(nome).getByRole('checkbox', { checked: true }) }
+  async confirmarSemMarcar(nome) {
+    await this.lembrete(nome).getByRole('button', { name: /^Dei/ }).click()
   }
   async visto(nome) { await this.lembrete(nome).getByRole('button', { name: 'Ok, visto' }).click() }
   async pular(nome) { await this.lembrete(nome).getByRole('button', { name: 'Pulei' }).click() }

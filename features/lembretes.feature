@@ -19,6 +19,15 @@ Funcionalidade: Responder os lembretes do dia
     Então o remédio que eu deixei de fora aparece como pulado nas últimas 48 horas
     E o lembrete da manhã sai da lista do que está pendente agora
 
+  Cenário: Os remédios do lembrete começam desmarcados
+    Quando eu abro o lembrete da manhã
+    Então nenhum remédio vem marcado como dado
+
+  Cenário: Sem marcar nada, o lembrete de vários remédios não é registrado
+    Quando eu confirmo o lembrete da manhã sem marcar nenhum remédio
+    Então o app me pede pra marcar o que eu dei
+    E o lembrete da manhã continua pendente
+
   Cenário: Remédio pulado pode ser registrado como dado depois
     Ilustração: pulado às 09:30, dado às 11:28.
     Dado que eu pulei um remédio no lembrete da manhã
