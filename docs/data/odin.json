@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T02:15:03.486Z",
- "updatedAt": 1796086148001,
+ "exportedAt": "2026-12-01T04:09:44.008Z",
+ "updatedAt": 1796097936302,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -4451,11 +4451,11 @@
    "dose": "2 mL VO 1x ao dia por 30 dias",
    "paused": false,
    "start": "2026-11-17",
-   "end": "2026-12-16",
    "notes": "Na receita de 17/11: 2 mL 1x/dia por 30 dias. Começou em 17/11 à noite (até 16/12).",
    "_by": "[removido]",
-   "_at": 1795228835366,
-   "_byName": "a tutora"
+   "_byName": "a tutora",
+   "_at": 1796097934758,
+   "end": "2026-12-01"
   },
   {
    "id": "gd1n844g7r9nrfr9oha1",
@@ -4738,8 +4738,11 @@
    "form": "liquido",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795685106350,
-   "notes": "aplicado pela Animalis; levado para a Rio Vet. Fez 2 mL 3 dias seguidos na internação. A partir de 18/11: 2 mL a cada 2 dias, dado na água (a neuro liberou via oral). Estoque: 2 ampolas = 5 doses segundo a vet (18, 20, 22, 24 e 26/11); comprar mais antes de 26/11. 26/11: a ampola virou e as doses restantes se perderam; sem Engystol até comprar mais (a dose de 26/11 não foi dada)."
+   "notes": "aplicado pela Animalis; levado para a Rio Vet. Fez 2 mL 3 dias seguidos na internação. A partir de 18/11: 2 mL a cada 2 dias, dado na água (a neuro liberou via oral). Estoque: 2 ampolas = 5 doses segundo a vet (18, 20, 22, 24 e 26/11); comprar mais antes de 26/11. 26/11: a ampola virou e as doses restantes se perderam; sem Engystol até comprar mais (a dose de 26/11 não foi dada).",
+   "paused": true,
+   "_at": 1796097893946,
+   "pauseReason": "aguardando a neuro",
+   "pausedAt": "2026-12-01"
   },
   {
    "id": "p0i6228h05k74lrugk45",
