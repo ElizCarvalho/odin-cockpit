@@ -264,7 +264,9 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     // guarda o que a pessoa já escolheu nos formulários (um dado novo chegando não pode apagar a seleção)
     const fkey = f => (f.dataset.n || '') + '|' + (f.dataset.kind || '');
     const kept = new Map([...host.querySelectorAll('form.rForm')].map(f => [fkey(f), [...f.elements].filter(e => e.name && e.dataset.touched).map(e => [e.name, e.type === 'checkbox' ? e.checked : e.value, e.value])]));
+    const confs = new Map([...host.querySelectorAll('form.rForm .rConf')].map(c => [fkey(c.closest('form')), c])); // a pergunta "salvar assim / pular tudo" sobrevive ao redesenho
     host.innerHTML = html;
+    host.querySelectorAll('form.rForm').forEach(f => { const c = confs.get(fkey(f)); if (c) f.appendChild(c); });
     host.querySelectorAll('form.rForm').forEach(f => (kept.get(fkey(f)) || []).forEach(([n, v, raw]) => {
       const el = [...f.elements].find(e => e.name === n && (e.type !== 'checkbox' || e.value === raw));
       if (el) { if (el.type === 'checkbox') el.checked = v; else el.value = v; el.dataset.touched = '1'; }
