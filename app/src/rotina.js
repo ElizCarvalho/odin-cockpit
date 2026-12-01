@@ -211,6 +211,13 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     return out.sort((a, b) => a.ts - b.ts);
   }
 
+  // a ração daquele tipo que foi dada por último (pra refeição planejada já vir escolhida)
+  function ultimaDoTipo(doTipo) {
+    if (!doTipo.length) return null;
+    const ids = new Set(doTipo.map(x => x.id));
+    const ult = vitals.filter(v => v.food && ids.has(v.foodId)).sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')))[0];
+    return ult ? ult.foodId : doTipo[0].id;
+  }
   function entryForm(n) {
     // listas sempre começam em "Selecione" (exceto quando o app tem uma sugestão, como o próximo lado do decúbito)
     const sel = (name, opts, sug, opcional) => `<select name="${name}"${opcional ? '' : ' required'}><option value=""${sug ? '' : ' selected'}${opcional ? '' : ' disabled'}>${opcional ? 'Selecione (opcional)' : 'Selecione'}</option>${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${sug === v ? ' selected' : ''}>${esc(t)}</option>`; }).join('')}</select>`;
@@ -226,12 +233,13 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
       const rows = n.meal.map((r, i) => {
         const doTipo = r.tipo && r.tipo !== 'caseira' ? comidas.filter(x => x.tipo === r.tipo) : [];
         const opts = r.tipo === 'caseira' ? [['__caseira', '🥕 Comida caseira (descrever a receita)']] : [...(doTipo.length ? doTipo : comidas).map(x => [x.id, x.name]), ['__caseira', '🥕 Comida caseira']];
-        const sug = r.tipo === 'caseira' ? '__caseira' : doTipo.length === 1 ? doTipo[0].id : null;
+        const sug = r.tipo === 'caseira' ? '__caseira' : doTipo.length === 1 ? doTipo[0].id : ultimaDoTipo(doTipo);
+        const plano = n.id ? parseFloat(((String(r.quanto || r.ex || '').match(/\d+(?:[.,]\d+)?/) || [''])[0]).replace(',', '.')) : NaN;
         return `<fieldset class="mealRow" aria-label="${esc(r.nome)}"><legend><b>${esc(r.nome)}</b> <span class="muted">${esc(r.quanto || '')}</span></legend>
-          <label>Qual${sel('fid_' + i, opts, sug, true)}</label><label>Quanto comeu (g)<input type="text" name="v_${i}" inputmode="decimal" placeholder="${esc(r.ex || 'ex.: 100')}"></label>
+          <label>Qual${sel('fid_' + i, opts, sug, true)}</label><label>Quanto comeu (g)<input type="text" name="v_${i}" inputmode="decimal" placeholder="${esc(r.ex || 'ex.: 100')}"${plano > 0 ? ` value="${plano}"` : ''}></label>
           <label class="wide">Receita<textarea name="desc_${i}" rows="2" placeholder="ex.: patê de 300 g de moela, 1 batata-doce e 1 cenoura. Se ele comeu tudo, pode deixar a quantidade vazia."></textarea></label></fieldset>`;
       }).join('');
-      f = `${n.plan ? `<p class="muted" style="grid-column:1/-1;margin:0">🍽 ${esc(n.plan)}</p>` : ''}<div class="mealRows" style="grid-column:1/-1;display:grid;gap:10px"${n.id ? ' hidden' : ''}>${rows}</div>`;
+      f = `${n.plan ? `<p class="muted" style="grid-column:1/-1;margin:0">🍽 ${esc(n.plan)}</p>` : ''}<div class="mealRows" style="grid-column:1/-1;display:grid;gap:10px">${rows}</div>`;
     }
     else if (n.kind === 'comida') f = `<label>Alimento${sel('fid', [...foodOpts().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name + (x.unit === 'un' ? ' (unid.)' : '')]), ['__caseira', '🥕 Comida caseira (descrever a receita)']])}</label><label>Quanto ele comeu (g ou unidades)<input type="text" name="v" inputmode="decimal" placeholder="ex.: 200"></label>
       <label class="wide">Receita da comida caseira<textarea name="desc" rows="2" placeholder="ex.: patê de 300 g de moela, 1 batata-doce e 1 cenoura, cozidos e batidos. Deixe &quot;quanto ele comeu&quot; vazio se ele comeu tudo."></textarea></label>`;
@@ -246,8 +254,9 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     else if (n.kind === 'decubito') f = `<label>Posição${sel('side', ['lado esquerdo', 'esternal (de bruços)', 'lado direito', 'em pé / andando'], n.suggest)}</label>`;
     const refeicao = n.kind === 'comida' && Array.isArray(n.meal) && n.meal.length && n.id;
     const ok = n.kind === 'med' ? (n.items && n.items.length > 1 ? 'Dei os marcados ✓' : 'Dei ✓') : refeicao ? 'Salvar refeição ✓' : 'Salvar';
-    if (refeicao) return `<form class="vform rForm" data-n="${esc(n.id)}">${f}<div class="vform mealMore" style="grid-column:1/-1" hidden>${time}${note}</div>
-      <div class="row"><button type="button" data-dei>Dei ✓</button><button type="submit" hidden>${ok}</button><button type="button" class="ghost" data-skip>Pulei</button></div></form>`;
+    // refeição: "Dei" já registra o que estava planejado; quem quiser ajusta antes em "mudar quanto comeu"
+    if (refeicao) return `<form class="vform rForm" data-n="${esc(n.id)}">${f.replace(/<div class="mealRows"[\s\S]*$/, '')}<details class="rMore" data-k="r-${esc(n.id)}" style="grid-column:1/-1"><summary>mudar quanto comeu, hora ou anotar</summary><div class="vform" style="margin-top:6px">${(f.match(/<div class="mealRows"[\s\S]*$/) || [''])[0]}${time}${note}</div></details>
+      <div class="row"><button type="submit">Dei ✓</button><button type="button" class="ghost" data-skip>Pulei</button></div></form>`;
     const extra = n.id ? `<details class="rMore" data-k="m-${esc(n.id)}"><summary>mudar hora ou anotar</summary><div class="vform" style="margin-top:6px">${time}${note}</div></details>` : time + note;
     return `<form class="vform rForm" data-n="${esc(n.id || '')}">${f}${extra}
       <div class="row"><button type="submit">${ok}</button>${n.id ? '<button type="button" class="ghost" data-skip>Pulei</button>' : ''}</div></form>`;
@@ -559,7 +568,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
         // limpa os campos — inclusive no formulário redesenhado enquanto salvava (o antigo pode já ter saído da tela)
         if (!f.dataset.n) document.querySelectorAll(`form.rForm[data-n=""][data-kind="${f.dataset.kind}"]`).forEach(x => { [...x.elements].forEach(e => delete e.dataset.touched); x.reset(); });
       }
-      catch (e) { say(f, 'Não salvou: ' + (e.message || e.code)); }
+      catch (e) { say(f, 'Não salvou: ' + (e.message || e.code)); const aj = f.querySelector('details.rMore'); if (aj && f.querySelector('.mealRows')) aj.open = true; }
       finally { b.disabled = false; }
     }
     if (f.id === 'rNew') {
@@ -621,10 +630,6 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (t.matches('[data-skip]')) {
       const f = t.closest('form'); const n = notifs.find(x => x.id === f.dataset.n);
       if (n) { t.disabled = true; await answer(n, f, true).then(() => feito(f, '⏭ Pulado: ' + (n.label || (KIND[n.kind] || KIND.outro).t))).catch(e => say(f, e.message)); }
-    }
-    if (t.matches('[data-dei]')) { // refeição: "Dei" abre os campos pra anotar quanto ele comeu de cada parte
-      const f = t.closest('form'); f.querySelector('.mealRows').hidden = false; f.querySelector('.mealMore').hidden = false;
-      t.hidden = true; f.querySelector('[type=submit]').hidden = false; const first = f.querySelector('.mealRows input, .mealRows select'); if (first) first.focus();
     }
     if (t.matches('[data-late]')) { lateId = t.dataset.late; render(); }
     if (t.matches('[data-adiantar]')) {

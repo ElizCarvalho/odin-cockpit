@@ -443,15 +443,17 @@ Given('está na hora do café da manhã planejado', async function () {
   await this.nav.abrir('Hoje')
 })
 When('eu confirmo que dei o café da manhã', async function () { await refeicao(this.page).getByRole('button', { name: 'Dei ✓' }).click() })
-Then('o app pede quanto ele comeu de cada parte', async function () {
-  await expect(refeicao(this.page).getByRole('group', { name: 'Ração úmida' })).toBeVisible()
-  await expect(refeicao(this.page).getByRole('group', { name: 'Ração seca' })).toBeVisible()
+Then('as duas partes ficam registradas com o que estava planejado', async function () {
+  await expect(this.page.getByRole('status').filter({ hasText: 'Registrado' })).toBeVisible()
+  await expect(this.page.getByRole('list', { name: 'Últimas 48 h' })).toContainText('100 g')
+  await expect(this.page.getByRole('list', { name: 'Últimas 48 h' })).toContainText('75 g')
 })
-When('eu anoto 95 g de ração úmida e 70 g de ração seca', async function () {
+When('eu confirmo o café da manhã anotando 95 g de ração úmida e 70 g de ração seca', async function () {
   const r = refeicao(this.page)
+  await r.getByText('mudar quanto comeu').click()
   await r.getByRole('group', { name: 'Ração úmida' }).getByLabel('Quanto comeu (g)').fill('95')
   await r.getByRole('group', { name: 'Ração seca' }).getByLabel('Quanto comeu (g)').fill('70')
-  await r.getByRole('button', { name: 'Salvar refeição ✓' }).click()
+  await r.getByRole('button', { name: 'Dei ✓' }).click()
 })
 Then('as duas partes ficam registradas como comida de hoje', async function () {
   await expect(this.page.getByRole('status').filter({ hasText: 'Registrado' })).toBeVisible()
