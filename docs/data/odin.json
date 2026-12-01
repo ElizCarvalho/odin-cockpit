@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T04:21:15.158Z",
- "updatedAt": 1796097936302,
+ "exportedAt": "2026-12-01T04:31:04.196Z",
+ "updatedAt": 1796099212254,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -7213,6 +7213,16 @@
    "_at": 1795957551219
   },
   {
+   "id": "j9S6gCHwezgxpfv4nNMZ",
+   "date": "2026-12-01",
+   "time": "01:26",
+   "temp": 38.2,
+   "note": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796099210743
+  },
+  {
    "id": "jCXULBph5waUpCKAktAa",
    "date": "2026-11-29",
    "time": "13:16",
@@ -8936,7 +8946,8 @@
    "receita": "pate de fígado de frango (300g) + 1 cenoura media + 1 batata doce media + 1 inhame medio",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795280617223
+   "_at": 1796099053403,
+   "oculto": true
   },
   {
    "id": "caseira_mws1p0g6",
@@ -8950,7 +8961,8 @@
    "receita": "300g de moela de frango\n326g de cenoura + batata doce + inhame + beterraba",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795364544391
+   "_at": 1796099053846,
+   "oculto": true
   },
   {
    "id": "caseira_mwtgn7wo",
@@ -8964,7 +8976,8 @@
    "receita": "298,3 gramas de fígado de frango \n279 gramas de cenoura + beterraba + inhame + batata doce",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795450121161
+   "_at": 1796099053979,
+   "oculto": true
   },
   {
    "id": "caseira_mwv2wsze",
@@ -8978,7 +8991,8 @@
    "receita": "Fígado de boi 200g\n1 cenoura pequena \n1 batata doce pequena \n1 batata inglesa pequena \n1 inhame pequeno",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795547986107
+   "_at": 1796099054137,
+   "oculto": true
   },
   {
    "id": "caseira_mwwieohs",
@@ -8992,7 +9006,8 @@
    "receita": "310g de moela de frango \n230g de cenoura + beterraba + inhame + batata doce + creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795634480513
+   "_at": 1796099054215,
+   "oculto": true
   },
   {
    "id": "caseira_mwxqw09n",
@@ -9006,7 +9021,8 @@
    "receita": "300g de acém \n400g de cenoura pequena+ beterraba pequena + batata doce média+inhame grande+ uma colher ( chá) de creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795709192028
+   "_at": 1796099054277,
+   "oculto": true
   },
   {
    "id": "caseira_mwzqjhw1",
@@ -9020,7 +9036,8 @@
    "receita": "Acém com cenoura, beterraba, batata doce, inhame, creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795829540690
+   "_at": 1796099054351,
+   "oculto": true
   },
   {
    "id": "caseira_mwzqjmyq",
@@ -9034,7 +9051,8 @@
    "receita": "Acém com cenoura, beterraba, batata doce, inhame, creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795829547267
+   "_at": 1796099054495,
+   "oculto": true
   },
   {
    "id": "caseira_mx0llt2z",
@@ -9048,7 +9066,8 @@
    "receita": "300 g de pé de frango um inhame grande + uma beterraba pequena + uma batata média + uma batata-doce pequena + um pedaço de chuchu pequeno + duas colheres de chá de creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795881716604
+   "_at": 1796099054550,
+   "oculto": true
   },
   {
    "id": "caseira_mx22qibk",
@@ -9062,7 +9081,8 @@
    "receita": "200 g de carne 400 g de legumes e os legumes são chuchu pequeno batata pequena cenoura pequena inhame médio duas colheres de creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1795970955585
+   "_at": 1796099054607,
+   "oculto": true
   },
   {
    "id": "caseira_mx3lztgd",
@@ -9076,7 +9096,8 @@
    "receita": "220g de moela\n377g de batata inglesa + cenoura + inhame + chuchu + creme de milho",
    "_by": "[removido]",
    "_byName": "a tutora",
-   "_at": 1796063768798
+   "_at": 1796099054674,
+   "oculto": true
   },
   {
    "id": "cha",
@@ -9157,8 +9178,9 @@
    "src": "estimado",
    "est": true,
    "_by": "[removido]",
-   "_at": 1795228836221,
-   "_byName": "a tutora"
+   "_byName": "a tutora",
+   "_at": 1796099054734,
+   "oculto": true
   },
   {
    "id": "patepe",
@@ -9171,8 +9193,9 @@
    "src": "estimativa: pé de galinha cozido ~215, inhame cozido ~97, cenoura cozida ~35 kcal/100 g, partes iguais",
    "match": "p[ée] de galinha|cartilagem",
    "_by": "[removido]",
-   "_at": 1795228836221,
-   "_byName": "a tutora"
+   "_byName": "a tutora",
+   "_at": 1796099054792,
+   "oculto": true
   },
   {
    "id": "petdelicia",
