@@ -149,7 +149,7 @@ export function aguaDoDia(vitals, foods) {
   let w = 0;
   for (const v of vitals) {
     if (v.water_ml) { const f = byId.get(v.drinkId) || match(v.note, 'bebida') || byId.get('agua'); w += v.water_ml * (f && f.water != null ? f.water : 1); }
-    if (v.food_g) { const f = byId.get(v.foodId) || match(v.note, 'comida'); if (f) w += v.food_g * (f.water || 0); }
+    if (v.food_g) { const f = byId.get(v.foodId) || (v.foodWater != null ? { water: v.foodWater } : null) || match(v.note, 'comida'); if (f) w += v.food_g * (f.water || 0); }
   }
   return Math.round(w);
 }

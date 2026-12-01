@@ -117,7 +117,7 @@
     if (t.matches('[data-edel]') && armed(t, 'excluir')) { try { await ref('sup', t.dataset.edel).delete(); } catch (e) { toast(e.message, 'err'); } }
     if (t.matches('[data-esug]')) {
       t.disabled = true;
-      const comidas = (typeof foods !== 'undefined' ? foods : []).filter(x => x.kind === 'comida').map(x => ['comida', x.name, x.unit === 'un' ? 'un' : 'g']);
+      const comidas = (typeof foods !== 'undefined' ? foods : []).filter(x => x.kind === 'comida' && !x.oculto).map(x => ['comida', x.name, x.unit === 'un' ? 'un' : 'g']);
       const tem = new Set(supplies.map(x => x.name.toLowerCase()));
       for (const [cat, name, unit] of [...SUGESTOES, ...comidas]) if (!tem.has(name.toLowerCase())) await fb.fs.collection('supplies').add({ cat, name, unit, createdAt: Date.now() });
       t.disabled = false;

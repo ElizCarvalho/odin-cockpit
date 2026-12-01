@@ -316,6 +316,22 @@ When('eu vou anotar uma comida caseira', async function () {
 When('eu vou anotar uma comida do catálogo', async function () { await this.registrar.escolher('Comida') })
 Then('o app pede a receita da comida caseira', async function () { await expect(formComida(this.page).getByLabel('Receita da comida caseira')).toBeVisible() })
 Then('o app não pede receita', async function () { await expect(formComida(this.page).getByLabel('Receita da comida caseira')).toBeHidden() })
+Given('já lancei uma comida caseira antes', async function () {
+  await this.page.evaluate(() => Promise.all([
+    window.ODIN_FB.fs.collection('foods').doc('seca1').set({ name: 'Ração seca', kind: 'comida', unit: 'g', kcal100: 355, tipo: 'seca' }),
+    window.ODIN_FB.fs.collection('foods').doc('caseira_teste').set({ name: 'Patê caseiro (fígado, inhame, cenoura)', kind: 'comida', unit: 'g', kcal100: 130, oculto: true })
+  ]))
+})
+const opcoesAlimento = page => formComida(page).getByLabel('Alimento').locator('option')
+Then('a lista de alimentos mostra a ração', async function () {
+  await expect(opcoesAlimento(this.page).filter({ hasText: 'Ração seca' })).toHaveCount(1)
+})
+Then('a lista de alimentos não mostra a receita caseira antiga', async function () {
+  await expect(opcoesAlimento(this.page).filter({ hasText: 'Patê caseiro' })).toHaveCount(0)
+})
+Then('a lista de alimentos ainda oferece a comida caseira pra descrever', async function () {
+  await expect(opcoesAlimento(this.page).filter({ hasText: '🥕 Comida caseira' })).toHaveCount(1)
+})
 
 /* ---------- Histórico ---------- */
 const diaDeHoje = page => page.getByRole('list', { name: /^Registros de / }).first()

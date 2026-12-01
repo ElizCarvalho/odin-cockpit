@@ -63,7 +63,7 @@ const PO_NIVEIS = [['desligado', 'não manda'], ['normal', 'normal'], ['critico'
   }
 
   /* ---------- Registrar a resposta ---------- */
-  // Comida caseira: a IA estima peso, calorias e água da receita e cria o alimento (estimado) no catálogo.
+  // Comida caseira: a IA estima peso, calorias e água da receita. Não vira alimento na lista: kcal e água vão no próprio registro.
   async function comidaCaseira(desc) {
     desc = desc.trim();
     if (desc.length < 5) throw new Error('descreva a receita (ingredientes e quantidades)');
@@ -79,12 +79,17 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (j.fora_do_tema) throw new Error('isso não parece uma receita de comida');
     const g = +j.peso_total_g, k = +j.kcal_total, w = +j.agua_frac;
     if (!(g > 0 && k > 0)) throw new Error('não consegui calcular a receita');
-    const id = 'caseira_' + Date.now().toString(36);
-    const food = { name: String(j.nome || 'Comida caseira').slice(0, 80), kind: 'comida', unit: 'g', kcal100: Math.round(k / g * 1000) / 10, water: w > 0 && w < 1 ? Math.round(w * 100) / 100 : 0.7, est: true,
-      src: ('estimado pela IA: ' + (Array.isArray(j.itens) ? j.itens.map(i => `${i.nome} ${Math.round(i.g)} g/${Math.round(i.kcal)} kcal`).join(' · ') : desc)).slice(0, 300), receita: desc.slice(0, 600), createdAt: Date.now() };
-    await fb.fs.collection('foods').doc(id).set(food);
-    return { food: { id, ...food }, totalG: Math.round(g) };
+    const food = { id: null, caseira: true, name: String(j.nome || 'Comida caseira').slice(0, 80), unit: 'g', kcal100: Math.round(k / g * 1000) / 10, water: w > 0 && w < 1 ? Math.round(w * 100) / 100 : 0.7,
+      src: ('estimado pela IA: ' + (Array.isArray(j.itens) ? j.itens.map(i => `${i.nome} ${Math.round(i.g)} g/${Math.round(i.kcal)} kcal`).join(' · ') : desc)).slice(0, 300), receita: desc.slice(0, 600) };
+    return { food, totalG: Math.round(g) };
   }
+  // liga o registro de comida ao alimento: da lista pelo id; a caseira leva kcal e água no próprio registro
+  const comAlimento = (doc, f) => {
+    if (!f) return doc;
+    if (f.id) doc.foodId = f.id;
+    else if (f.caseira) Object.assign(doc, { foodName: f.name, kcal100: f.kcal100, foodWater: f.water, receita: f.receita, foodSrc: f.src });
+    return doc;
+  };
 
   async function answer(n, form, skipped) {
     const t = form?.querySelector('[name=time]')?.value || hhmm(); // aviso de compra/consulta não tem campo de hora
@@ -123,7 +128,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
           if (!(q > 0)) throw new Error(`quanto ele comeu de ${n.meal[i].nome}?`);
           if (!fidv) throw new Error(`qual ${n.meal[i].nome.toLowerCase()}?`);
           const doc = { ...base, food: true, note: [f ? f.name : n.meal[i].nome, n.label, note].filter(Boolean).join(' · ') };
-          if (f) doc.foodId = f.id;
+          comAlimento(doc, f);
           if (f && f.unit === 'un') { doc.qty = q; doc.unit = 'un'; doc.food_g = q * (f.gUnit || 0); } else doc.food_g = q;
           await db.collection('vitals').add(doc); n0++;
         }
@@ -134,7 +139,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
         if (form.querySelector('[name=fid]')?.value === '__caseira') { const r = await comidaCaseira(form.querySelector('[name=desc]')?.value || ''); f = r.food; if (!(q > 0)) q = r.totalG; }
         if (!(q > 0)) throw new Error('quanto ele comeu?');
         const doc = { ...base, food: true, note: [f ? f.name : '', note].filter(Boolean).join(' · ') };
-        if (f) doc.foodId = f.id;
+        comAlimento(doc, f);
         if (f && f.unit === 'un') { doc.qty = q; doc.unit = 'un'; doc.food_g = q * (f.gUnit || 0); } else doc.food_g = q;
         await db.collection('vitals').add(doc);
       } else if (n.kind === 'peso') {
@@ -213,12 +218,12 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (n.kind === 'consulta') return `<form class="vform rForm" data-n="${esc(n.id || '')}"><p class="muted" style="grid-column:1/-1;margin:0">${esc(n.note || '')}</p><div class="row"><button type="submit">Ok</button></div></form>`;
     if (n.kind === 'compra') return `<form class="vform rForm" data-n="${esc(n.id || '')}"><p class="muted" style="grid-column:1/-1;margin:0">${esc(n.note || '')}. Quando comprar, atualize o estoque em Mais → Estoque.</p><div class="row"><button type="submit">Ok, visto</button></div></form>`;
     if (Array.isArray(n.items) && n.items.length) f = `<div class="rItems">${n.items.map((it, i) => `<label class="chk"><input type="checkbox" name="it" value="${i}"${n.free ? '' : ' checked'}> ${ic({ kind: 'med', medId: it.medId, label: it.name })}<span><b>${esc(it.name)}</b>${it.dose ? ' <span class="muted">' + esc(it.dose) + '</span>' : ''}</span></label>`).join('')}</div>`;
-    else if (n.kind === 'agua') f = `<label>Bebida${sel('fid', foodList().filter(x => x.kind === 'bebida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name]))}</label><label>Quanto (mL)<input type="text" name="v" inputmode="decimal" required placeholder="ex.: 150"></label>`;
+    else if (n.kind === 'agua') f = `<label>Bebida${sel('fid', foodOpts().filter(x => x.kind === 'bebida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name]))}</label><label>Quanto (mL)<input type="text" name="v" inputmode="decimal" required placeholder="ex.: 150"></label>`;
     else if (n.kind === 'comida' && Array.isArray(n.meal) && n.meal.length) {
-      const comidas = foodList().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' }));
+      const comidas = foodOpts().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' }));
       const rows = n.meal.map((r, i) => {
         const doTipo = r.tipo && r.tipo !== 'caseira' ? comidas.filter(x => x.tipo === r.tipo) : [];
-        const opts = r.tipo === 'caseira' ? [['__caseira', '🥕 Comida caseira (descrever a receita)'], ...comidas.filter(x => /caseir/i.test(x.name)).map(x => [x.id, x.name])] : [...(doTipo.length ? doTipo : comidas).map(x => [x.id, x.name]), ['__caseira', '🥕 Comida caseira'], ['__outro', 'outro']];
+        const opts = r.tipo === 'caseira' ? [['__caseira', '🥕 Comida caseira (descrever a receita)']] : [...(doTipo.length ? doTipo : comidas).map(x => [x.id, x.name]), ['__caseira', '🥕 Comida caseira']];
         const sug = r.tipo === 'caseira' ? '__caseira' : doTipo.length === 1 ? doTipo[0].id : null;
         return `<fieldset class="mealRow" aria-label="${esc(r.nome)}"><legend><b>${esc(r.nome)}</b> <span class="muted">${esc(r.quanto || '')}</span></legend>
           <label>Qual${sel('fid_' + i, opts, sug, true)}</label><label>Quanto comeu (g)<input type="text" name="v_${i}" inputmode="decimal" placeholder="${esc(r.ex || 'ex.: 100')}"></label>
@@ -226,7 +231,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
       }).join('');
       f = `${n.plan ? `<p class="muted" style="grid-column:1/-1;margin:0">🍽 ${esc(n.plan)}</p>` : ''}<div class="mealRows" style="grid-column:1/-1;display:grid;gap:10px"${n.id ? ' hidden' : ''}>${rows}</div>`;
     }
-    else if (n.kind === 'comida') f = `<label>Alimento${sel('fid', [...foodList().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name + (x.unit === 'un' ? ' (unid.)' : '')]), ['__caseira', '🥕 Comida caseira (descrever a receita)'], ['__outro', 'outro']])}</label><label>Quanto ele comeu (g ou unidades)<input type="text" name="v" inputmode="decimal" placeholder="ex.: 200"></label>
+    else if (n.kind === 'comida') f = `<label>Alimento${sel('fid', [...foodOpts().filter(x => x.kind === 'comida').sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' })).map(x => [x.id, x.name + (x.unit === 'un' ? ' (unid.)' : '')]), ['__caseira', '🥕 Comida caseira (descrever a receita)']])}</label><label>Quanto ele comeu (g ou unidades)<input type="text" name="v" inputmode="decimal" placeholder="ex.: 200"></label>
       <label class="wide">Receita da comida caseira<textarea name="desc" rows="2" placeholder="ex.: patê de 300 g de moela, 1 batata-doce e 1 cenoura, cozidos e batidos. Deixe &quot;quanto ele comeu&quot; vazio se ele comeu tudo."></textarea></label>`;
     else if (n.kind === 'peso') f = `<label>Peso (kg)<input type="text" name="v" inputmode="decimal" required placeholder="ex.: 20,1"></label><p class="muted" style="grid-column:1/-1;margin:0;font-size:12.5px">Padrão: depois de esvaziar a bexiga e evacuar, antes de comida, remédios e água.</p>`;
     else if (n.kind === 'glic') f = `<label>Glicemia (mg/dL)<input type="text" name="v" inputmode="numeric" required placeholder="ex.: 92"></label><label class="chk"><input type="checkbox" name="jejum" checked> em jejum</label><p class="muted" style="grid-column:1/-1;margin:0;font-size:12.5px">Gota de sangue da ponta da orelha. Se der muito alto ou muito baixo, repita na hora.</p>`;
@@ -437,6 +442,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
           <label>% de água<input type="text" inputmode="decimal" name="water" value="${f.water != null ? Math.round(f.water * 100) : ''}"${foods.length ? '' : ' disabled'}></label>
           <label>Medida<select name="unit"${foods.length ? '' : ' disabled'}><option value="g"${f.unit === 'g' ? ' selected' : ''}>gramas</option><option value="mL"${f.unit === 'mL' ? ' selected' : ''}>mL</option><option value="un"${f.unit === 'un' ? ' selected' : ''}>unidade</option></select></label>
           <label>g por unidade<input type="text" inputmode="decimal" name="gUnit" value="${f.gUnit ?? ''}"${foods.length ? '' : ' disabled'}></label>
+          <label class="chk wide"><input type="checkbox" name="oculto"${f.oculto ? ' checked' : ''}${foods.length ? '' : ' disabled'}> esconder das listas de escolha (continua contando no histórico)</label>
           ${f.src ? `<p class="muted" style="grid-column:1/-1;margin:0;font-size:12px">fonte: ${esc(f.src)}</p>` : ''}
           ${foods.length ? '<div class="row"><button type="submit" class="tiny">salvar</button></div>' : ''}</form>`).join('')}</div>
         ${foods.length ? `<form class="vform aFood" data-fid="" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><label class="wide">Novo alimento<input type="text" name="name" placeholder="ex.: frango cozido" required></label>
@@ -575,7 +581,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (f.classList.contains('aFood')) {
       ev.preventDefault();
       const n = x => { const v = parseFloat(String(f[x].value || '').replace(',', '.')); return isFinite(v) ? v : null; };
-      const d = { name: f.name.value.trim(), kind: f.kind.value, unit: f.unit.value, kcal100: n('kcal100') ?? 0, water: n('water') != null ? n('water') / 100 : 0, gUnit: n('gUnit'), est: false, src: 'ajustado no app' };
+      const d = { name: f.name.value.trim(), kind: f.kind.value, unit: f.unit.value, kcal100: n('kcal100') ?? 0, water: n('water') != null ? n('water') / 100 : 0, gUnit: n('gUnit'), oculto: !!(f.elements.oculto && f.elements.oculto.checked), est: false, src: 'ajustado no app' };
       if (!d.name) return;
       const id = f.dataset.fid || d.name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
       const prev = foods.find(x => x.id === id) || {};

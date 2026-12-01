@@ -11,10 +11,10 @@ Todas as coleções ficam na raiz. A regra geral (`firestore.rules`) é: **membr
 | `meds` | sim (sem estoque) | Medicamentos e suplementos | `name`, `dose`, `start`, `end`, `clinic`, `kind` (`med`/`sup`), `form`, `paused`, `pauseReason`, `pauses[]`, `dup` (cadastro duplicado: não aparece no Histórico), `stock{qty, unit, perDay, countedAt, lead, onList}` |
 | `supplies` | não | Estoque de comida e suprimentos (gaze, sonda, seringa, luva…) | `name`, `cat` (`comida`/`suprimento`), `qty`, `unit`, `perDay`, `countedAt`, `lead` (dias de aviso), `onList` (pus na lista), `alertedFor` |
 | `prevent` | sim | Vacinas, vermífugos, prevenção | `kind`, `product`, `date`, `next`, `plan` |
-| `vitals` | sim | Temperatura, água, comida | `date`, `time`, `temp`, `water_ml`, `drinkId`, `food_g`, `foodId`, `qty`, `unit`, `source` (`rotina`, `chat`, `manual`) |
+| `vitals` | sim | Temperatura, água, comida | `date`, `time`, `temp`, `water_ml`, `drinkId`, `food_g`, `foodId`, `qty`, `unit`, `source` (`rotina`, `chat`, `manual`). Comida caseira (desde 01/12/2026) não cria alimento: o registro leva `foodName`, `kcal100`, `foodWater`, `receita` e `foodSrc` |
 | `photos` | sim | Fotos e vídeos (arquivo no Storage `blobs/<assetId>`) | `assetId`, `date`, `time`, `caption`, `video` |
 | `analyses` | sim | "Avaliação do quadro" gerada pela IA | `text`, `createdAt` |
-| `foods` | sim | Catálogo de alimentos e bebidas | `name`, `kind` (`comida`/`bebida`), `kcal100`, `water` (fração), `unit` (`g`/`mL`/`un`), `gUnit`, `match` (regex), `est` |
+| `foods` | sim | Catálogo de alimentos e bebidas | `name`, `kind` (`comida`/`bebida`), `kcal100`, `water` (fração), `unit` (`g`/`mL`/`un`), `gUnit`, `match` (regex), `est`, `oculto` (fica fora das listas de escolha, mas continua valendo pro histórico; as receitas caseiras antigas `caseira_*` e os patês caseiros estão ocultos) |
 | `schedule` | não | Horários de lembrete | `kind`, `label`, `times[]` **ou** `every` + `from`/`to`, `days[]`, `everyDays` + `anchor`, `from_date`, `until`, `items[{medId, name, dose}]`, `active` |
 | `notifs` | não | Um lembrete de um horário: `notifs/{schedId}_{AAAA-MM-DD}_{HHMM}` | `kind`, `label`, `items`, `date`, `time`, `status` (`pending`/`done`/`partial`/`skipped`), `suggest` (decúbito), `renotified` |
 | `rotina_log` | não | O que foi dado ou feito em resposta (ou fora de hora) | `date`, `time`, `kind`, `label`, `medId`, `status` (`done`/`skipped`), `block`, `side`, `note`, `planned` (quando "dei depois") |

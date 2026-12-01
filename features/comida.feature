@@ -16,3 +16,13 @@ Funcionalidade: Lançar comida caseira
     E eu estou em Registrar
     Quando eu vou anotar uma comida do catálogo
     Então o app não pede receita
+
+  Cenário: Receita caseira já lançada não fica na lista de alimentos
+    Ilustração: "Patê caseiro (fígado, inhame, cenoura)" guardado como oculto; "Ração seca" continua na lista.
+    Dado que eu posso registrar os cuidados do Odin
+    E eu estou em Registrar
+    E já lancei uma comida caseira antes
+    Quando eu vou anotar uma comida do catálogo
+    Então a lista de alimentos mostra a ração
+    E a lista de alimentos não mostra a receita caseira antiga
+    E a lista de alimentos ainda oferece a comida caseira pra descrever

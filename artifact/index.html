@@ -1024,12 +1024,14 @@ const FOOD_DEFAULTS = [
 ];
 const foodList = () => foods.length ? foods : FOOD_DEFAULTS;
 const foodById = id => id && foodList().find(f => f.id === id);
+// opções das listas de escolha: sem os ocultos (receitas caseiras antigas), que continuam valendo pro histórico de calorias
+const foodOpts = () => foodList().filter(f => !f.oculto);
 const matchFood = (txt, kind) => foodList().find(f => f.kind === kind && f.match && new RegExp(f.match, 'i').test(txt || ''));
 // água bebida, água que veio na comida e calorias de um registro
 function nutri(v) {
   const r = { drink: 0, fwater: 0, kcal: 0, unknown: 0 };
   if (v.water_ml) { const f = foodById(v.drinkId) || matchFood(v.note, 'bebida') || foodById('agua') || { kcal100: 0, water: 1 }; r.drink += v.water_ml * (f.water ?? 1); r.kcal += v.water_ml * (f.kcal100 || 0) / 100; }
-  if (v.food_g) { const f = foodById(v.foodId) || matchFood(v.note, 'comida'); if (f) { r.fwater += v.food_g * (f.water || 0); r.kcal += v.food_g * (f.kcal100 || 0) / 100; } else r.unknown++; }
+  if (v.food_g) { const f = foodById(v.foodId) || (v.kcal100 != null ? { kcal100: v.kcal100, water: v.foodWater } : null) || matchFood(v.note, 'comida'); if (f) { r.fwater += v.food_g * (f.water || 0); r.kcal += v.food_g * (f.kcal100 || 0) / 100; } else r.unknown++; }
   else if (v.food && !v.water_ml && typeof v.temp !== 'number') r.unknown++;
   return r;
 }
@@ -1333,7 +1335,7 @@ function tlItems() {
     if (typeof v.temp === 'number') { const t = Math.max(v.temp, v.temp2 || 0); out.push({ date: v.date, time: v.time, who: quemFez(v), kind: 'Temperatura', ic: '🌡', text: `${fmt(t)} °C${v.temp2 ? ` (${fmt(v.temp)} / ${fmt(v.temp2)})` : ''}`, hot: t >= FEBRIL, sub: v.note || '' }); }
     const n = nutri(v);
     if (v.water_ml) { const d = foodById(v.drinkId); out.push({ date: v.date, time: v.time, who: quemFez(v), kind: 'Comida e água', ic: '💧', text: `${fmt(v.water_ml)} mL de ${d ? d.name.toLowerCase() : 'água'}`, sub: v.note && (!d || !v.note.toLowerCase().includes(d.name.toLowerCase())) ? v.note : '' }); }
-    if (v.food_g || (v.food && !v.water_ml && typeof v.temp !== 'number')) { const f = foodById(v.foodId); out.push({ date: v.date, time: v.time, who: quemFez(v), kind: 'Comida e água', ic: '🍽', text: v.food_g ? `${fmt(Math.round(v.food_g))} g de ${f ? f.name : (v.note || 'comida')}${n.kcal ? ` · ${fmt(Math.round(n.kcal))} kcal` : ''}` : `Comeu${v.note ? ': ' + v.note : ''}` }); }
+    if (v.food_g || (v.food && !v.water_ml && typeof v.temp !== 'number')) { const f = foodById(v.foodId); out.push({ date: v.date, time: v.time, who: quemFez(v), kind: 'Comida e água', ic: '🍽', text: v.food_g ? `${fmt(Math.round(v.food_g))} g de ${f ? f.name : (v.foodName || v.note || 'comida')}${n.kcal ? ` · ${fmt(Math.round(n.kcal))} kcal` : ''}` : `Comeu${v.note ? ': ' + v.note : ''}` }); }
   }
   for (const l of rlogs) {
     if (!l.date) continue;
