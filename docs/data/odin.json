@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T18:10:05.154Z",
- "updatedAt": 1796148313531,
+ "exportedAt": "2026-12-01T23:01:46.699Z",
+ "updatedAt": 1796165850283,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -2243,6 +2243,21 @@
    "_at": 1796011218965
   },
   {
+   "id": "NdnPsXQjgvaCTAIkEM2b",
+   "date": "2026-12-01",
+   "time": "17:50",
+   "kind": "fezes",
+   "details": {
+    "consistencia": "normal (firme)",
+    "cor": "marrom"
+   },
+   "text": "Fezes normal (firme), marrom.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796158229167
+  },
+  {
    "id": "NlnXgbLPlzUm3ngoaChC",
    "date": "2026-11-23",
    "time": "11:08",
@@ -2780,6 +2795,22 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1796086089858
+  },
+  {
+   "id": "mXfXqTY5U8CXH6CRvbPr",
+   "date": "2026-12-01",
+   "time": "17:49",
+   "kind": "urina",
+   "details": {
+    "como": "espontâneo",
+    "cor": "clarinho",
+    "quantidade": "normal"
+   },
+   "text": "Xixi espontâneo, clarinho, normal.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796158199713
   },
   {
    "id": "mpXLIQX0fJFTPSRm0uXo",
@@ -5651,6 +5682,18 @@
    "_at": 1795700978317
   },
   {
+   "id": "92FBJELynBExfU5xS1qw",
+   "date": "2026-12-01",
+   "time": "15:53",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida) · Almoço",
+   "foodId": "fnrecup",
+   "food_g": 200,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796151231904
+  },
+  {
    "id": "98wWXznqdEsA68Q1roNE",
    "date": "2026-11-21",
    "time": "14:02",
@@ -6392,6 +6435,29 @@
    "_at": 1795829547336
   },
   {
+   "id": "O6FWIow6Rea5HuC6pTdk",
+   "date": "2026-12-01",
+   "time": "15:53",
+   "food": true,
+   "note": "Ração seca Fórmula Natural Fresh Meat Sênior · Almoço",
+   "foodId": "racao",
+   "food_g": 100,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796151231971
+  },
+  {
+   "id": "OPR09SkkSYDwjemxAhSh",
+   "date": "2026-12-01",
+   "time": "15:26",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796151204445
+  },
+  {
    "id": "OZ3RijvTTkHFGbDGerPX",
    "date": "2026-12-01",
    "time": "11:05",
@@ -6535,6 +6601,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795604081301
+  },
+  {
+   "id": "QIca904cns9ijLY2B2Ia",
+   "date": "2026-12-01",
+   "time": "19:45",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796165848518
   },
   {
    "id": "QQGGX2enbyp90hiZtjpH",
@@ -7277,6 +7354,17 @@
    "_by": "[removido]",
    "_at": 1795228835559,
    "_byName": "a tutora"
+  },
+  {
+   "id": "hi74YcTL8NEuUZBIyqwK",
+   "date": "2026-12-01",
+   "time": "17:45",
+   "water_ml": 120,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796158151598
   },
   {
    "id": "hqZDAx7Pzp8H4gDYIYag",
