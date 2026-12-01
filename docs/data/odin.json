@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T14:11:04.912Z",
- "updatedAt": 1796133962035,
+ "exportedAt": "2026-12-01T14:24:52.568Z",
+ "updatedAt": 1796134803828,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -5659,6 +5659,16 @@
    "_byName": "a tutora"
   },
   {
+   "id": "9U54mA0muS3Hd2V3Rntr",
+   "date": "2026-12-01",
+   "time": "11:19",
+   "temp": 38.4,
+   "note": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796134802553
+  },
+  {
    "id": "9hvhC40imkE1T5aZsFvN",
    "date": "2026-11-24",
    "time": "20:00",
@@ -6691,6 +6701,18 @@
    "_at": 1795267412894
   },
   {
+   "id": "Udue7ixivs654nkY3ezf",
+   "date": "2026-12-01",
+   "time": "11:10",
+   "food": true,
+   "note": "Ração seca Fórmula Natural Fresh Meat Sênior · Café da manhã",
+   "foodId": "racao",
+   "food_g": 75,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796134342538
+  },
+  {
    "id": "UoaQx97WDZmRhH0495Nh",
    "date": "2026-11-25",
    "time": "14:16",
@@ -7528,6 +7550,18 @@
    "_by": "[removido]",
    "_at": 1795228835559,
    "_byName": "a tutora"
+  },
+  {
+   "id": "nRPiwh8yIEELNEziQED8",
+   "date": "2026-12-01",
+   "time": "11:10",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida) · Café da manhã",
+   "foodId": "fnrecup",
+   "food_g": 132.4,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796134342078
   },
   {
    "id": "nSOrj9k4DSnxy8OIIa5Y",
