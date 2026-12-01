@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T16:01:03.989Z",
- "updatedAt": 1796140594791,
+ "exportedAt": "2026-12-01T18:10:05.154Z",
+ "updatedAt": 1796148313531,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -1998,6 +1998,22 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795431333426
+  },
+  {
+   "id": "DKz4XS5sYdlF1Wz8brO8",
+   "date": "2026-12-01",
+   "time": "15:04",
+   "kind": "urina",
+   "details": {
+    "como": "com escape",
+    "cor": "clarinho",
+    "quantidade": "bastante"
+   },
+   "text": "Xixi com escape, clarinho, bastante.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796148311932
   },
   {
    "id": "EGqbIAJDJEYDbtGw1yAU",
@@ -7170,6 +7186,17 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795441740617
+  },
+  {
+   "id": "fb0aflH1J0QPS14G8t7u",
+   "date": "2026-12-01",
+   "time": "14:41",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796148135433
   },
   {
    "id": "fzWOfGDJHipg14dtJqpI",
