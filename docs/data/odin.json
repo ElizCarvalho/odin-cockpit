@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-01T13:26:29.087Z",
- "updatedAt": 1796131319279,
+ "exportedAt": "2026-12-01T14:11:04.912Z",
+ "updatedAt": 1796133962035,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -6355,6 +6355,17 @@
    "_at": 1795829547336
   },
   {
+   "id": "OZ3RijvTTkHFGbDGerPX",
+   "date": "2026-12-01",
+   "time": "11:05",
+   "water_ml": 150,
+   "drinkId": "coco",
+   "note": "água de coco natural",
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796133960766
+  },
+  {
    "id": "OfhwBWbSo4JkaSe2CFrT",
    "date": "2026-11-28",
    "time": "17:27",
@@ -8608,6 +8619,18 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795881886973
+  },
+  {
+   "id": "u5Be5LKOiw1mjFM2jNGb",
+   "date": "2026-12-01",
+   "time": "11:05",
+   "food": true,
+   "note": "Fórmula Natural Vet Care Recuperação (úmida)",
+   "foodId": "fnrecup",
+   "food_g": 73.3,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796133926366
   },
   {
    "id": "uJ9k11NlGeWzkaFUryCJ",
