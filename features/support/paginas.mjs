@@ -34,7 +34,10 @@ export class Hoje {
       if (!deixarDeFora || !nome.startsWith(deixarDeFora)) await c.check()
     }
     await l.getByRole('button', { name: /^Dei/ }).click()
+    if (deixarDeFora) await l.getByRole('button', { name: /^Salvar assim/ }).click()
   }
+  confirmacao(nome) { return this.lembrete(nome).getByRole('alert') }
+  async pularTudoNaConfirmacao(nome) { await this.confirmacao(nome).getByRole('button', { name: 'Pular tudo' }).click() }
   itensMarcados(nome) { return this.lembrete(nome).getByRole('checkbox', { checked: true }) }
   async confirmarSemMarcar(nome) {
     await this.lembrete(nome).getByRole('button', { name: /^Dei/ }).click()

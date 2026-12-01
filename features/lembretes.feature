@@ -23,10 +23,15 @@ Funcionalidade: Responder os lembretes do dia
     Quando eu abro o lembrete da manhã
     Então nenhum remédio vem marcado como dado
 
-  Cenário: Sem marcar nada, o lembrete de vários remédios não é registrado
+  Cenário: Sem marcar nada, o app pergunta antes de registrar
     Quando eu confirmo o lembrete da manhã sem marcar nenhum remédio
-    Então o app me pede pra marcar o que eu dei
+    Então o app me pergunta se eu quero pular o horário todo
     E o lembrete da manhã continua pendente
+
+  Cenário: Pulo o horário todo pela pergunta do app
+    Dado que eu confirmei o lembrete da manhã sem marcar nenhum remédio
+    Quando eu escolho pular o horário todo
+    Então o lembrete da manhã sai da lista do que está pendente agora
 
   Cenário: Remédio pulado pode ser registrado como dado depois
     Ilustração: pulado às 09:30, dado às 11:28.

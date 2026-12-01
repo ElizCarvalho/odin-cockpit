@@ -182,7 +182,7 @@ try {
     check(await page.evaluate(() => !!document.querySelector('#hojeAgora .mic svg')), 'Hoje · remédio aparece com o ícone de forma/tipo');
     const blk = `#rn-s3_${today}_0930`;
     check(await page.locator(`${blk} [name=it]`).count() === 2, 'Rotina · bloco mostra a lista de remédios pra marcar');
-    await page.check(`${blk} [name=it][value="0"]`); await page.click(`${blk} [type=submit]`); await page.waitForTimeout(800);
+    await page.check(`${blk} [name=it][value="0"]`); await page.click(`${blk} [type=submit]`); await page.click(`${blk} [data-conf-salvar]`); await page.waitForTimeout(800);
     const bl = await page.evaluate(() => ({ st: Object.entries(__store.notifs).find(([k]) => k.startsWith('s3_'))[1].status, logs: Object.values(__store.rotina_log || {}).filter(l => l.block === 'Manhã').map(l => l.status).sort() }));
     check(bl.st === 'partial' && bl.logs.join() === 'done,skipped', 'Rotina · bloco grava um registro por remédio (dado/pulado)');
     const sk = await page.evaluate(() => Object.entries(__store.rotina_log).find(([, l]) => l.block === 'Manhã' && l.status === 'skipped')[0]);

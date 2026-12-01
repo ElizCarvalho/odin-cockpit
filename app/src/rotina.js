@@ -7,7 +7,7 @@ const PO_PADRAO = { med: 'critico', consulta: 'critico', decubito: 'normal', agu
 const PO_NIVEIS = [['desligado', 'não manda'], ['normal', 'normal'], ['critico', 'crítico'], ['insistente', 'insistente']];
 (function () {
   const css = document.createElement('style');
-  css.textContent = `.tab[hidden]{display:none!important}.tab{position:relative}.tab .badge{display:inline-block;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}@media (max-width:760px){.tab .badge{position:absolute;top:2px;right:calc(50% - 24px);margin:0}}.tab .badge[hidden]{display:none}.rt .rItems{grid-column:1/-1;display:grid;gap:6px}.rt .rItems label.chk{align-items:center;gap:8px;font-size:14px;color:var(--ink)}.rt .rItems input{width:20px;height:20px;accent-color:var(--accent)}.rt .rToday{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.rt .rN{display:block}.rt .vform > .row{grid-column:1/-1}.rt .rN .vform{margin-top:4px}
+  css.textContent = `.tab[hidden]{display:none!important}.tab{position:relative}.tab .badge{display:inline-block;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}@media (max-width:760px){.tab .badge{position:absolute;top:2px;right:calc(50% - 24px);margin:0}}.tab .badge[hidden]{display:none}.rt .rItems{grid-column:1/-1;display:grid;gap:6px}.rConf{grid-column:1/-1;display:grid;gap:8px;padding:10px 12px;border:1px solid var(--warn);border-radius:10px}.rConf p{margin:0;font-size:14px}.rConf .row{flex-wrap:wrap;gap:8px}.rt .rItems label.chk{align-items:center;gap:8px;font-size:14px;color:var(--ink)}.rt .rItems input{width:20px;height:20px;accent-color:var(--accent)}.rt .rToday{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.rt .rN{display:block}.rt .vform > .row{grid-column:1/-1}.rt .rN .vform{margin-top:4px}
     .rt input[type=email]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
     .rt .rFocus{box-shadow:0 0 0 2px var(--accent);border-radius:10px;padding:10px}
     .rt .rMore{grid-column:1/-1}.rt .rMore summary{font-size:13px;font-weight:500;color:var(--muted)}
@@ -526,15 +526,30 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (n.kind === 'med') { const k = f.querySelectorAll('[name=it]:checked').length; return `💊 ${k || ''} remédio${k === 1 ? '' : 's'} dado${k === 1 ? '' : 's'} às ${hora}`.replace(/^💊\s+r/, '💊 R'); }
     return `${(KIND[n.kind] || KIND.outro).e} ${(KIND[n.kind] || KIND.outro).t} às ${hora}`;
   };
+  function pedeConfirmacao(f, n, faltam) {
+    f.querySelector('.rConf')?.remove(); f.querySelector('.rMsg')?.remove();
+    const dados = n.items.length - faltam.length, pl = (k, um, varios) => k + ' ' + (k === 1 ? um : varios);
+    const box = document.createElement('div'); box.className = 'rConf'; box.setAttribute('role', 'alert');
+    box.innerHTML = dados
+      ? `<p><b>Ficou faltando marcar:</b> ${faltam.map(it => esc(it.name)).join(', ')}.</p><div class="row"><button type="button" data-conf-salvar>Salvar assim (${pl(dados, 'dado', 'dados')}, ${pl(faltam.length, 'pulado', 'pulados')})</button><button type="button" class="ghost" data-skip>Pular tudo</button><button type="button" class="ghost" data-conf-voltar>Voltar</button></div>`
+      : `<p><b>Nenhum remédio marcado.</b> Marque o que você deu ou pule o horário todo.</p><div class="row"><button type="button" class="ghost" data-skip>Pular tudo</button><button type="button" class="ghost" data-conf-voltar>Voltar</button></div>`;
+    f.appendChild(box); box.querySelector('button').focus();
+  }
   const say = (el, msg) => { let p = el.querySelector('.rMsg'); if (!p) { p = document.createElement('p'); p.className = 'muted rMsg'; el.appendChild(p); } p.textContent = msg; };
   document.addEventListener('input', ev => { if (ev.target.closest && ev.target.closest('form.rForm')) ev.target.dataset.touched = '1'; }, true);
-  document.addEventListener('change', ev => { if (ev.target.closest && ev.target.closest('form.rForm')) ev.target.dataset.touched = '1'; }, true);
+  document.addEventListener('change', ev => { const f = ev.target.closest && ev.target.closest('form.rForm'); if (f) { ev.target.dataset.touched = '1'; if (ev.target.name === 'it') f.querySelector('.rConf')?.remove(); } }, true);
   document.addEventListener('submit', async ev => {
     const f = ev.target;
     if (f.classList.contains('rForm')) {
       ev.preventDefault();
       const n = notifs.find(x => x.id === f.dataset.n) || { kind: f.dataset.kind, label: (KIND[f.dataset.kind] || KIND.outro).t, date: todayIso() };
       if (!f.dataset.n && n.kind === 'med') { n.items = activeMeds().map(m => ({ medId: m.id, name: m.name, dose: '' })); n.label = 'Fora de hora'; }
+      // lembrete de vários remédios com algum desmarcado: pergunta antes se salva assim ou pula tudo
+      if (f.dataset.n && Array.isArray(n.items) && n.items.length > 1 && f.dataset.conf !== '1') {
+        const faltam = [...f.querySelectorAll('[name=it]')].filter(c => !c.checked).map(c => n.items[+c.value]);
+        if (faltam.length) { pedeConfirmacao(f, n, faltam); return; }
+      }
+      delete f.dataset.conf;
       const b = f.querySelector('[type=submit]'); b.disabled = true;
       const msg = descreve(n, f);
       try {
@@ -599,6 +614,8 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
   });
   document.addEventListener('click', async ev => {
     const t = ev.target;
+    if (t.matches('[data-conf-salvar]')) { const f = t.closest('form'); f.dataset.conf = '1'; t.closest('.rConf').remove(); f.requestSubmit(); return; }
+    if (t.matches('[data-conf-voltar]')) { t.closest('.rConf').remove(); return; }
     if (t.matches('[data-skip]')) {
       const f = t.closest('form'); const n = notifs.find(x => x.id === f.dataset.n);
       if (n) { t.disabled = true; await answer(n, f, true).then(() => feito(f, '⏭ Pulado: ' + (n.label || (KIND[n.kind] || KIND.outro).t))).catch(e => say(f, e.message)); }

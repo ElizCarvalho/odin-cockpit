@@ -151,12 +151,17 @@ Then('nenhum remédio vem marcado como dado', async function () {
   await expect(this.hoje.lembrete(MASSA.blocoManha).getByRole('checkbox').first()).toBeVisible()
   await expect(this.hoje.itensMarcados(MASSA.blocoManha)).toHaveCount(0)
 })
-When('eu confirmo o lembrete da manhã sem marcar nenhum remédio', async function () {
+async function confirmarSemMarcar() {
   await this.abrir()
   await this.hoje.confirmarSemMarcar(MASSA.blocoManha)
+}
+When('eu confirmo o lembrete da manhã sem marcar nenhum remédio', confirmarSemMarcar)
+Given('que eu confirmei o lembrete da manhã sem marcar nenhum remédio', confirmarSemMarcar)
+Then('o app me pergunta se eu quero pular o horário todo', async function () {
+  await expect(this.hoje.confirmacao(MASSA.blocoManha).getByRole('button', { name: 'Pular tudo' })).toBeVisible()
 })
-Then('o app me pede pra marcar o que eu dei', async function () {
-  await expect(this.hoje.lembrete(MASSA.blocoManha)).toContainText('marque o que você deu')
+When('eu escolho pular o horário todo', async function () {
+  await this.hoje.pularTudoNaConfirmacao(MASSA.blocoManha)
 })
 Then('o lembrete da manhã continua pendente', async function () {
   await expect(this.hoje.lembrete(MASSA.blocoManha)).toHaveCount(1)
