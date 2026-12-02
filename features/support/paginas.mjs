@@ -29,9 +29,10 @@ export class Hoje {
   }
   async confirmarBloco(nome, deixarDeFora) {
     const l = this.lembrete(nome)
-    for (const c of await l.getByRole('checkbox').all()) {
-      const nome = (await c.evaluate(e => e.closest('label').innerText)).trim()
-      if (!deixarDeFora || !nome.startsWith(deixarDeFora)) await c.check()
+    // a lista pode ser redesenhada enquanto marco, então acho cada caixinha de novo pela posição
+    const nomes = await l.getByRole('checkbox').evaluateAll(cs => cs.map(c => c.closest('label').innerText.trim()))
+    for (const [i, nome] of nomes.entries()) {
+      if (!deixarDeFora || !nome.startsWith(deixarDeFora)) await l.getByRole('checkbox').nth(i).check()
     }
     await l.getByRole('button', { name: /^Dei/ }).click()
     if (deixarDeFora) await l.getByRole('button', { name: /^Salvar assim/ }).click()
