@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-02T11:12:47.560Z",
- "updatedAt": 1796209698899,
+ "exportedAt": "2026-12-02T11:48:33.869Z",
+ "updatedAt": 1796211766283,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -423,6 +423,31 @@
    "_by": "[removido]",
    "_at": 1795228835219,
    "_byName": "a tutora"
+  },
+  {
+   "id": "bXbc7MoZpXy9CpD79hXK",
+   "date": "2026-12-01",
+   "lab": "Alphalabs",
+   "kind": "Bioquímico",
+   "params": {
+    "alt": 124,
+    "alp": 228.9,
+    "creat": 0.7,
+    "urea": 44.6,
+    "pt": 6,
+    "alb": 2.6,
+    "glob": 3.4
+   },
+   "other": [
+    "ALT: 124,0 U/L, acima da referência (ref. 21,0 a 102,0)",
+    "Fosfatase alcalina: 228,9 U/L, acima da referência (ref. 20,0 a 156,0)",
+    "Soro com coloração normal",
+    "Bioquímicas realizadas em duplicata"
+   ],
+   "labInterpretation": "",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796211743526
   },
   {
    "id": "c5zx0l1q9o417texjmwi",
@@ -1611,6 +1636,41 @@
    "_by": "[removido]",
    "_at": 1795228835219,
    "_byName": "a tutora"
+  },
+  {
+   "id": "y5VhdRy0fNhWdbeuC6nH",
+   "date": "2026-12-01",
+   "lab": "Alphalabs",
+   "kind": "Hemograma",
+   "params": {
+    "ht": 35,
+    "rbc": 5,
+    "hb": 11.7,
+    "vcm": 70,
+    "chcm": 33.4,
+    "retic": 5,
+    "wbc": 10000,
+    "seg": 8800,
+    "bands": 0,
+    "meta": 0,
+    "lymph": 600,
+    "mono": 400,
+    "eos": 200,
+    "plt": 680,
+    "pt": 6.8
+   },
+   "other": [
+    "Hemoparasitas: não foram observados hematozoários na amostra",
+    "Corpúsculos de Howell-Jolly: raros",
+    "Monócitos ativados: raros",
+    "Macroplaquetas: raras",
+    "Plasma com coloração normal",
+    "Plaquetometria realizada em duplicata"
+   ],
+   "labInterpretation": "Anemia normocítica normocrômica arregenerativa. Linfopenia absoluta. Trombocitose. Segundo o laudo, a trombocitose pode ocorrer por estresse (contração esplênica), inflamação, resposta à anemia ou ausência de baço.",
+   "_by": "[removido]",
+   "_byName": "a tutora",
+   "_at": 1796211704349
   },
   {
    "id": "zyc0e7w2ia304ufwgscw",
@@ -3548,6 +3608,11 @@
    "createdAt": 1794759958306
   },
   {
+   "id": "8pkZzuJDFO7X6YVDAF0f",
+   "text": "## ✅ Pontos positivos\n- **Anemia bem melhor:** hematócrito (% de sangue ocupado por glóbulos vermelhos) foi pra **35%**, contra 26% em 16 e 18/11. Está quase na faixa normal.\n- **Infecção no sangue calma:** leucócitos caíram pra **10.000** (eram 26.200 em 21/11) e os neutrófilos normalizaram.\n- **Globulinas normalizaram** (3,4, antes 5,3). Ureia e creatinina estão normais, então rins ok no sangue.\n- **Fosfatase alcalina** segue caindo (792 → 228), mas ainda está acima da referência.\n- **Sem febre** nos últimos 7 dias (máx. 39,1 °C). Peso estável em **~21 kg**, subindo desde 17,5 kg. Fezes firmes, água perto da meta, remédios quase todos dados.\n\n## ⚠️ Pontos de preocupação\n- **Infecção urinária:** a cultura deu *Proteus mirabilis* ESBL (bactéria resistente a vários antibióticos, inclusive ceftriaxona), e o EAS de 21/11 tinha muitos leucócitos e bactérias. Ele ainda não urina sozinho, só com escape. **Chame a clínica** se tiver febre, xixi escuro/com sangue, bexiga dura ou sem xixi por muitas horas.\n- **ALT subindo de novo** (124; era 112 em 18/11). É uma enzima do fígado. Pode ter relação com remédios ou com a doença, e só a vet avalia. Observe apetite, vômito e gengiva amarelada.\n- **Reticulócitos em 5 mil** (baixos): a medula ainda não responde bem, mesmo com o hematócrito melhor. Se aparecer mucosa branca, moleza ou fezes pretas, **fale com a equipe na hora**.\n- **Linfócitos baixos** (600), comum na cinomose. **Plaquetas altas** (680 mil), que também aconteceu em exames anteriores.\n- **Calorias** abaixo da meta em 26/11 e 30/11. Escaras no quadril: siga os curativos e chame a vet se aumentarem ou tiverem secreção.\n\n## O que mudou\n- Hematócrito subiu e os glóbulos brancos normalizaram.\n- Globulinas voltaram ao normal.\n- ALT subiu um pouco e a fosfatase seguiu caindo.\n- Hoje (02/12) o registro está incompleto, então não conta como queda.\n\n## Perguntas pra levar à vet\n- Com a **urocultura ESBL**, qual o plano pra tratar? Precisa repetir urina depois?\n- Por que o hematócrito subiu **com reticulócitos tão baixos**? Precisa avaliar a medula?\n- O **ALT subindo** preocupa? Vale repetir ou checar o fígado?\n- O fenobarbital estava baixo (6,3) em 16/11. Precisa repetir a dosagem agora que ele voltou ao Gardenal?\n- Como acompanhar a **cinomose ativa** (IgM positivo) e a parvovirose?",
+   "createdAt": 1796211764841
+  },
+  {
    "id": "8yyym5rdxzprb2vm40vs",
    "text": "## O que mudou\n\n- **Cinomose confirmada no sangue e no líquor** (PCR detectado em 15/09, 17/10 e 28/10). O líquor com proteína e células altas indica que o vírus está no sistema nervoso, o que combina com convulsões e mioclonia (tremores/repuxões).\n- **Babesia (parasita do sangue): indeterminado** no IgM, e o PCR do líquor não detectou. Pesquisas de hemoparasitas no esfregaço deram negativas. Não confirma nem descarta de vez.\n- **Ultrassom (02/11):** bexiga muito cheia, compatível com bexiga neurogênica (nervo que controla a bexiga não funciona direito), o que explica a sonda urinária. Baço e fígado aumentados.\n- **Hemograma de 08/11: anemia forte** (hematócrito 12%), com reticulócitos altos (medula tentando repor). O equipamento sugeriu investigar hemólise (destruição das hemácias). Depois da transfusão subiu para ~28–30% e **se manteve em 14/11**, bom sinal.\n- **Pós-transfusão:** leucócitos caíram de 31.800 para 15.600 e as plaquetas subiram (trombocitose, comum em recuperação/inflamação).\n- **Ureia alta (110) com creatinina baixa** em 09/11, o que não indica problema renal claro. Fígado (ALT) normalizou.\n\n## Tendência geral\n\n- Infecção inflamatória intensa em 22/10 (leucócitos 50 mil), **melhorando** até 14/11.\n- Anemia é o ponto que oscilou: caiu em 24/10 e 08/11, e estabilizou após transfusão. A causa ainda não está clara.\n- O quadro neurológico (mioclonia, perda de massa muscular, bexiga) segue como principal desafio.\n\n## Perguntas pra levar à vet\n\n- **A causa da anemia foi investigada?** Teste de Coombs, esferócitos, aglutinação? Pode voltar?\n- Com que frequência repetir hemograma nos próximos dias?\n- Fezes pretas podem indicar sangramento digestivo? Isso foi avaliado?\n- Por que a ureia está tão alta com creatinina baixa?\n- Vale repetir o PCR de cinomose para acompanhar?\n- A mancha no olho esquerdo e a névoa no direito precisam de avaliação oftalmológica?\n- Qual o plano para sonda, alimentação e fisioterapia?\n\nSe o Odin ficar pálido, mais fraco ou tiver novas fezes pretas, avise a equipe logo.",
    "createdAt": 1794759596688
@@ -3751,6 +3816,11 @@
    "id": "tiqcgr27805kp3ssofwa",
    "text": "## O que mudou\n\n- **Cinomose:** o vírus segue detectado no sangue (PCR em 15/09 e 17/10) e também no líquor (28/10), ou seja, chegou ao sistema nervoso. O líquor mostrou mais células e proteína que o normal, o que indica inflamação. Isso combina com a mioclonia (tremores/espasmos) e a tetraparesia (fraqueza nas 4 patas).\n- **Anemia:** caiu de Ht 37% (22/09) para 25% (31/10), sem resposta da medula (**não regenerativa**). Em 08/11 foi a **12,2%**, agora com a medula reagindo, e CHCM alto, o que levanta suspeita de destruição de hemácias. Após a transfusão ficou estável em ~29–30% (10 a 14/11).\n- **Infecção/inflamação:** leucócitos muito altos em outubro (até ~50 mil) e já bem menores em novembro (~15 mil).\n- **Plaquetas:** baixaram em 12/11, mas subiram em 14/11 (692 mil). Fibrina na amostra atrapalha a leitura.\n- **Peso:** 27 kg → 19 kg. Perda grande de massa muscular.\n- **Ureia** alta em 09/11 com creatinina baixa: pode refletir desidratação ou sangramento digestivo (as fezes pretas).\n\n## Tendência geral\n\n- **Melhor:** hematócrito estabilizado, infecção bem menos agressiva, sem novas convulsões, neuro estável.\n- **Preocupante:** emagrecimento contínuo, problemas para urinar, olhos comprometidos e mioclonia persistente.\n- Ainda é um quadro grave e instável. A anemia estar estável depende de a causa estar controlada, e isso não está claro.\n\n## Perguntas pra levar à vet\n\n- Qual a causa da anemia? Dá para investigar hemólise (teste de Coombs) e sangramento digestivo?\n- Se o Ht cair de novo, qual o limite para voltar correndo? (Mucosa branca e letargia: procure a equipe na hora.)\n- Como vamos acompanhar a bexiga? Ele vai urinar sem sonda antes da alta?\n- Qual o plano de nutrição para frear a perda de peso?\n- Dá para repetir o PCR de cinomose para acompanhar o vírus?\n- Os olhos precisam de avaliação com oftalmologista?\n- Quais sinais em casa exigem emergência?",
    "createdAt": 1794767694378
+  },
+  {
+   "id": "tvElBhC4HvrlCxjo34ee",
+   "text": "## ✅ Pontos positivos\n- **Hemograma de 01/12 bem melhor:** hematócrito (% de sangue ocupado por glóbulos vermelhos) em **35%**, quase na faixa normal. Estava em 12% na internação e 26% em 18/11. Hemoglobina e hemácias também subiram.\n- **Infecção/inflamação calmou:** leucócitos normais (10.000), sem formas jovens de neutrófilos. Em 21/11 estavam em 26.200.\n- Sem febre há dias (máx. 38,7–39,1 °C). Glicemia em jejum normal (86–99).\n- Peso estável e subindo (17,5 kg em 17/11, 21,1 kg em 30/11).\n- Fezes firmes e marrons há dias. Xixi espontâneo registrado em 29/11 e 01/12.\n- Água e calorias bateram a meta na maioria dos dias.\n\n## ⚠️ Pontos de preocupação\n- **Hoje (02/12) só tem 143 mL de água e 29 kcal, sem temperatura.** Se o dia só estava começando, ok. Se ele realmente não comeu nem bebeu, **fale com a clínica hoje**.\n- **Reticulócitos ainda baixos (5 mil):** são os glóbulos vermelhos novos produzidos pela medula. O hematócrito subiu, mas a medula ainda parece pouco ativa. Segue o acompanhamento da anemia, sem suspender o suplemento por conta própria.\n- **Infecção urinária por Proteus ESBL:** é uma bactéria resistente a vários antibióticos, inclusive à ceftriaxona. O EAS de 19 e 21/11 mostrou muita bactéria, leucócitos e cristais de estruvita. Não vi urina de controle nem tratamento específico registrados. Observe urina com cheiro forte, turva, com sangue, dor ao mexer na barriga ou febre. Se aparecer, chame a clínica.\n- **Fenobarbital baixo (6,3 em 16/11):** a dose pode estar insuficiente, então fique atenta a qualquer convulsão. Não vi nova dosagem.\n- **Escaras no quadril (25/11):** olhe todo dia. Se tiver pus, mau cheiro, aumento ou ferida mais funda, avise a vet.\n- **Linfócitos baixos (600):** comum na cinomose. IgM de cinomose e parvo estavam positivos em 21/11.\n- **Remédios:** 25 dados em 01/12, contra 33–37 nos dias anteriores. Confira se nenhum horário ficou de fora.\n- **Calorias:** 26 e 30/11 ficaram perto de 1000 kcal, abaixo da meta de 1400.\n- **Plaquetas altas (680 mil):** podem ser reação ao quadro, e a contagem foi feita em duplicata. Vale acompanhar.\n\n## O que mudou\n- Hematócrito de 26% para 35% em duas semanas.\n- Leucócitos normalizaram.\n- Reticulócitos continuam muito baixos.\n- Febre sumiu e o xixi está mais espontâneo.\n- Hoje os registros de água e comida estão quase vazios.\n\n## Perguntas pra levar à vet\n- **Os reticulócitos baixos preocupam**, mesmo com o hematócrito subindo? Precisa avaliar a medula?\n- **A infecção urinária resistente precisa de tratamento?** Devo repetir urina e cultura?\n- **Preciso repetir a dosagem de fenobarbital**, já que estava baixa?\n- **Plaquetas altas e linfócitos baixos:** precisam de acompanhamento?\n- **As escaras** estão evoluindo bem? Como seguir o cuidado?",
+   "createdAt": 1796211725872
   },
   {
    "id": "u51r1nouk0gi54lkdbv5",
