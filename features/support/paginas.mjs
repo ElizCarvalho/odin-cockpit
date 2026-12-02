@@ -29,13 +29,21 @@ export class Hoje {
   }
   async confirmarBloco(nome, deixarDeFora) {
     const l = this.lembrete(nome)
-    // a lista pode ser redesenhada enquanto marco, então acho cada caixinha de novo pela posição
-    const nomes = await l.getByRole('checkbox').evaluateAll(cs => cs.map(c => c.closest('label').innerText.trim()))
-    for (const [i, nome] of nomes.entries()) {
-      if (!deixarDeFora || !nome.startsWith(deixarDeFora)) await l.getByRole('checkbox').nth(i).check()
+    // A tela de Hoje se redesenha quando chega dado novo; um clique pode cair num botão que acabou de sair da tela.
+    // Por isso marca, confirma e confere o resultado, tentando de novo se o clique se perdeu.
+    for (let tentativa = 0; tentativa < 5; tentativa++) {
+      const nomes = await l.getByRole('checkbox').evaluateAll(cs => cs.map(c => c.closest('label').innerText.trim()))
+      for (const [i, item] of nomes.entries()) {
+        const dar = !deixarDeFora || !item.includes(deixarDeFora)
+        await l.getByRole('checkbox').nth(i).setChecked(dar)
+      }
+      await l.getByRole('button', { name: /^Dei/ }).click()
+      if (!deixarDeFora) return
+      const salvar = l.getByRole('button', { name: /^Salvar assim/ })
+      if (await salvar.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) { await salvar.click(); return }
+      if (!(await l.count())) return
     }
-    await l.getByRole('button', { name: /^Dei/ }).click()
-    if (deixarDeFora) await l.getByRole('button', { name: /^Salvar assim/ }).click()
+    throw new Error('não consegui confirmar o lembrete ' + nome)
   }
   confirmacao(nome) { return this.lembrete(nome).getByRole('alert') }
   async pularTudoNaConfirmacao(nome) { await this.confirmacao(nome).getByRole('button', { name: 'Pular tudo' }).click() }

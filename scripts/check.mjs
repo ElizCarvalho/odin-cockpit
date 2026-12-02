@@ -123,7 +123,7 @@ else for (const [nav, nome] of [['chromium', 'Chrome'], ['webkit', 'Safari/iPhon
   const res = spawnSync('npx', ['cucumber-js', '--format', 'summary'], { encoding: 'utf8', cwd: r('.'), env: { ...process.env, NAVEGADOR: nav } });
   const resumo = (res.stdout.match(/(\d+) scenarios? \(([^)]*)\)/) || [])[0] || '';
   if (res.status === 0) ok(`cenários Gherkin no ${nome}: ` + resumo.replace('scenarios', 'cenários').replace('passed', 'ok'));
-  else { process.stdout.write((res.stdout + res.stderr).split('\n').filter(l => /✖|Error|scenarios/.test(l)).slice(0, 20).map(l => '   ' + l).join('\n') + '\n'); bad(`cenários Gherkin falharam no ${nome} (NAVEGADOR=${nav} npm run bdd pra ver o detalhe)`); }
+  else { process.stdout.write((res.stdout + res.stderr).split('\n').filter(l => /✖|Error|scenarios|failed|Expected|Received|waiting for|Timeout|intercepts/.test(l)).slice(0, 40).map(l => '   ' + l).join('\n') + '\n'); bad(`cenários Gherkin falharam no ${nome} (NAVEGADOR=${nav} npm run bdd pra ver o detalhe)`); }
 }
 
 if (fails.length) { console.error(`\n✗ check: ${fails.length} problema(s). Não commite assim.`); process.exit(1); }
