@@ -369,6 +369,8 @@ form:not(:has(select[name=fid] option[value="__caseira"]:checked)) label:has(> t
 .mitem[open] summary::before { content: '▾'; }
 .mitem { position: relative; padding-left: 14px; }
 .mname { font-weight: 600; font-size: 14px; }
+.medCaixa { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 6px; border: 1px solid var(--line); }
+.medCaixaGrande { display: block; max-width: 220px; width: 100%; border-radius: 10px; border: 1px solid var(--line); margin: 4px 0 8px; }
 .mic { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; vertical-align: middle; margin-right: 6px; flex: none; }
 .mic svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mic.med { background: var(--accent-soft); color: var(--accent); }
@@ -557,6 +559,7 @@ body:not(.app) .app-only { display: none; }
         <label for="fCap" style="grid-column: span 2">Legenda<input id="fCap" type="text" placeholder="Ex.: comendo iogurte com ajuda"></label>
         <button id="fBtn">Escolher arquivos</button>
         <input id="fFile" type="file" accept="image/*,video/mp4,video/webm" multiple class="hidden">
+        <input id="mBoxFile" type="file" accept="image/*" class="hidden" aria-label="Foto da caixa do remédio">
       </div>
       <p class="note" id="fStatus" style="margin-top:8px"></p>
     
@@ -1990,7 +1993,8 @@ function neverStarted(m) { return !!m.paused && (!m.pausedAt || !m.start || m.pa
 function staleOf(m) { const base = m.confirmedAt || m.start; return inUse(m) && !m.end && base && dayNum(todayIso()) - dayNum(base) > 30 && !/cont[ií]nu/i.test(m.dose || ''); }
 function medDetail(m) {
   const comp = Array.isArray(m.components) && m.components.length;
-  return `${m.composition ? `<div class="s"><b>Composição:</b> ${esc(m.composition)}</div>` : ''}
+  return `${m.boxPhoto ? `<img class="medCaixaGrande" src="${blobUrl(m.boxPhoto)}" alt="Caixa de ${esc(m.name)}">` : ''}${m.boxName ? `<div class="s"><b>Na caixa:</b> ${esc(m.boxName)}</div>` : ''}
+    ${m.composition ? `<div class="s"><b>Composição:</b> ${esc(m.composition)}</div>` : ''}
     ${m.dose ? `<div class="s"><b>Posologia:</b> ${esc(m.dose)}</div>` : ''}
     ${m.purpose ? `<div class="s"><b>Para quê:</b> ${esc(m.purpose)}</div>` : ''}
     ${comp ? `<ul class="comp">${m.components.map(c => `<li>${esc(c.name)}${c.dose ? ' <span class="muted">· ' + esc(c.dose) + '</span>' : ''}</li>`).join('')}</ul>` : ''}
@@ -2011,10 +2015,11 @@ function medLine(m) {
   const comp = Array.isArray(m.components) && m.components.length;
   return `<div class="mrow" role="listitem" aria-label="${esc(m.name)}" data-mid="${esc(m.id || '')}">${canWrite ? `<input type="checkbox" class="msel" data-msel="${esc(m.id)}" ${mergeSel.has(m.id) ? 'checked' : ''} aria-label="Selecionar ${esc(m.name)} pra juntar">` : ''}
     <details class="mitem"><summary>
-      <span class="mname">${medIcon(m)}${esc(m.name)} ${clinicPill(m.clinic)} ${comp ? '<span class="pill">manipulado</span>' : ''} ${m.allergy ? '<span class="pill bad">reação/alergia</span>' : ''} ${isPaused(m) ? `<span class="pill hi">pausado${m.pausedAt ? ' desde ' + dm(m.pausedAt) : ''}</span>` : ''} ${staleOf(m) ? '<span class="pill hi" title="Sem data de fim e sem confirmação há mais de 30 dias">confirmar se continua</span>' : ''}</span>
+      <span class="mname">${m.boxPhoto ? `<img class="medCaixa" src="${blobUrl(m.boxPhoto)}" alt="">` : medIcon(m)}${esc(m.name)} ${clinicPill(m.clinic)} ${comp ? '<span class="pill">manipulado</span>' : ''} ${m.allergy ? '<span class="pill bad">reação/alergia</span>' : ''} ${isPaused(m) ? `<span class="pill hi">pausado${m.pausedAt ? ' desde ' + dm(m.pausedAt) : ''}</span>` : ''} ${staleOf(m) ? '<span class="pill hi" title="Sem data de fim e sem confirmação há mais de 30 dias">confirmar se continua</span>' : ''}</span>
       <span class="mcat">${esc(catOf(m))}</span><span class="mper num">${medPeriod(m)}</span></summary>
       <div class="mbody">${medDetail(m)}
-        ${canWrite ? `<div class="acts" style="margin-top:6px">${staleOf(m) ? `<button class="tiny ghost" data-mok="${esc(m.id)}">ainda usa</button>` : ''}${inUse(m) ? `<button class="tiny ghost" data-mpause="${esc(m.id)}">pausar</button>` : ''}${isPaused(m) ? `<button class="tiny ghost" data-mresume="${esc(m.id)}">retomar</button>` : ''}${isActive(m) ? `<button class="tiny ghost" data-mend="${esc(m.id)}">encerrar hoje</button>` : ''}<button class="tiny danger" data-mdel="${esc(m.id)}">excluir</button></div>` : ''}</div>
+        ${canWrite ? `<div class="vform" style="margin-top:6px"><label>Nome na caixa<input type="text" data-mboxname-in="${esc(m.id)}" value="${esc(m.boxName || '')}" placeholder="como está escrito na embalagem"></label><button class="tiny ghost" data-mboxname="${esc(m.id)}">salvar nome na caixa</button></div>` : ''}
+        ${canWrite ? `<div class="acts" style="margin-top:6px">${staleOf(m) ? `<button class="tiny ghost" data-mok="${esc(m.id)}">ainda usa</button>` : ''}${inUse(m) ? `<button class="tiny ghost" data-mpause="${esc(m.id)}">pausar</button>` : ''}${isPaused(m) ? `<button class="tiny ghost" data-mresume="${esc(m.id)}">retomar</button>` : ''}<button class="tiny ghost" data-mbox="${esc(m.id)}">📷 ${m.boxPhoto ? 'trocar foto da caixa' : 'foto da caixa'}</button>${isActive(m) ? `<button class="tiny ghost" data-mend="${esc(m.id)}">encerrar hoje</button>` : ''}<button class="tiny danger" data-mdel="${esc(m.id)}">excluir</button></div>` : ''}</div>
     </details></div>`;
 }
 function openMed(key) {
@@ -2104,6 +2109,27 @@ $('mBtn').addEventListener('click', async () => {
       notes: $('mNotes').value.trim(), allergy: $('mAlg').checked, clinic: $('mClinic').value.trim(), composition: $('mCompo').value.trim(), components: $('mComp').value.split(/[,;+]/).map(x => x.trim()).filter(Boolean).map(name => ({ name })), createdAt: Date.now() });
     ['mName','mPurpose','mDose','mEnd','mNotes','mComp','mClinic','mCompo'].forEach(id => $(id).value = ''); $('mAlg').checked = false; toast('✓ Medicamento cadastrado: ' + name);
   } catch (e) { alertErr(e); } finally { $('mBtn').disabled = false; }
+});
+// foto e nome da embalagem: quem for dar o remédio confere a caixa pela foto
+let mBoxFor = null;
+document.addEventListener('click', async ev => {
+  const bx = ev.target.closest('button[data-mbox]');
+  if (bx) { mBoxFor = bx.dataset.mbox; $('mBoxFile').click(); return; }
+  const bn = ev.target.closest('button[data-mboxname]');
+  if (bn) {
+    const id = bn.dataset.mboxname, v = document.querySelector(`[data-mboxname-in="${id}"]`).value.trim();
+    bn.disabled = true; try { await db.collection('meds').doc(id).update({ boxName: v || null }); toast('✓ Nome na caixa salvo'); } catch (e) { alertErr(e); } finally { bn.disabled = false; }
+  }
+});
+$('mBoxFile').addEventListener('change', async () => {
+  const f = $('mBoxFile').files[0], id = mBoxFor; $('mBoxFile').value = ''; mBoxFor = null; if (!f || !id) return;
+  if (!assets) { say('O envio de fotos não está disponível aqui.', 'err'); return; }
+  try {
+    toast('Enviando a foto da caixa…');
+    const res = await assets.upload(await shrinkImage(f), { type: 'image/jpeg' });
+    await db.collection('meds').doc(id).update({ boxPhoto: res.id });
+    toast('✓ Foto da caixa salva');
+  } catch (e) { alertErr(e); }
 });
 document.addEventListener('click', async ev => {
   const ok1 = ev.target.closest('button[data-mok]');

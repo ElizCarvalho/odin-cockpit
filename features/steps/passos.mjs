@@ -8,7 +8,7 @@ import { SEED, today } from '../../tests/seed.mjs'
 
 const SECOES = ['Hoje', 'Registrar', 'Evolução', 'Histórico', 'Mais']
 // dados de teste usados nas ações (só ilustram; a regra conferida vem do catálogo e da tela)
-const MASSA = { biscoitos: 2, cocoMl: 150, pesoKg: 19.4, consulta: 'neuro', consultaHora: '15:00', motivoPausa: 'aguardando a neuro', remedio: 'Remédio teste', outroRemedio: 'Outro em uso', blocoManha: 'Manhã', remedioAvulso: 'Remédio teste', horaDepois: '11:28' }
+const MASSA = { biscoitos: 2, cocoMl: 150, pesoKg: 19.4, consulta: 'neuro', consultaHora: '15:00', motivoPausa: 'aguardando a neuro', remedio: 'Remédio teste', outroRemedio: 'Outro em uso', blocoManha: 'Manhã', remedioAvulso: 'Remédio teste', horaDepois: '11:28', nomeNaCaixa: 'Fenobarbital 100 mg' }
 
 /* ---------- Quem sou e onde estou ---------- */
 Given('que eu administro o app', function () { this.email = PAPEL.admin })
@@ -510,4 +510,29 @@ Then('o gráfico mostra só a última semana', async function () {
 When('eu volto a ver tudo', async function () { await this.page.getByRole('group', { name: 'Período do gráfico' }).getByRole('button', { name: 'tudo' }).click() })
 Then('o gráfico volta a mostrar o período completo', async function () {
   await expect.poll(async () => (await faixaX(this.page)).min).toBe(this.faixaInicial.min)
+})
+
+/* ---------- Foto e nome da caixa ---------- */
+Given('um remédio do lembrete da manhã tem foto e nome da caixa', async function () {
+  if (!this.page) await this.abrir()
+  await this.page.evaluate(nome => window.ODIN_FB.fs.collection('meds').doc('m1').update({ boxPhoto: 'caixa-teste', boxName: nome }), MASSA.nomeNaCaixa)
+})
+Then('o lembrete da manhã mostra o nome da caixa desse remédio', async function () {
+  await expect(this.hoje.lembrete(MASSA.blocoManha)).toContainText('caixa: ' + MASSA.nomeNaCaixa)
+})
+Then('eu consigo ampliar a foto da caixa', async function () {
+  await this.hoje.lembrete(MASSA.blocoManha).getByRole('button', { name: 'Ver a caixa de ' + MASSA.remedio }).click()
+  const foto = this.page.getByRole('dialog', { name: 'Foto da caixa' })
+  await expect(foto).toBeVisible()
+  await foto.click()
+  await expect(foto).toHaveCount(0)
+})
+When('eu salvo o nome da caixa de um remédio em uso', async function () {
+  const r = await this.medicamentos.abrir('Em uso', MASSA.remedio, 'salvar nome na caixa')
+  await r.getByLabel('Nome na caixa').fill(MASSA.nomeNaCaixa)
+  await r.getByRole('button', { name: 'salvar nome na caixa' }).click()
+})
+Then('o remédio mostra o nome da caixa', async function () {
+  const r = await this.medicamentos.abrir('Em uso', MASSA.remedio)
+  await expect(r).toContainText('Na caixa: ' + MASSA.nomeNaCaixa)
 })
