@@ -413,6 +413,13 @@ async function programar(world, min) {
 }
 Given('tem um remédio programado pra daqui a meia hora', async function () { await programar(this, 30) })
 Given('tem um remédio programado pra daqui a 5 horas', async function () { await programar(this, 300) })
+Given('eu encerrei esse remédio hoje', async function () {
+  await this.page.evaluate(() => window.ODIN_FB.fs.collection('meds').doc('m2').update({ end: new Date().toLocaleDateString('sv'), endEstimated: false, endedAt: Date.now() }))
+})
+Then('esse remédio não aparece nas próximas 12 horas', async function () {
+  await expect(this.page.getByRole('list', { name: 'Próximas 12 h' })).toBeVisible()
+  await expect(proxItem(this.page)).toHaveCount(0)
+})
 const proxItem = page => page.getByRole('list', { name: 'Próximas 12 h' }).getByRole('listitem', { name: /Lanche de teste/ })
 When('eu adianto esse remédio', async function () { await proxItem(this.page).getByRole('button', { name: 'Adiantar' }).click() })
 Then('ele aparece em {string} pra eu responder', async function (_) {

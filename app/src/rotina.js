@@ -191,7 +191,9 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     if (every > 0) { const t = minsOf(hm), a = minsOf(s.from || '00:00'), b = minsOf(s.to || '23:59'); if (t >= a && t <= b && (t - a) % every === 0) return true; }
     return false;
   }
-  const medAtivo = id => { const m = meds.find(x => x.id === id); return !m || (!m.paused && (!m.end || m.end >= todayIso())); };
+  // terminou: o fim já passou, ou foi encerrado hoje (endedAt) e não toca mais hoje
+  const terminou = (m, date = todayIso()) => !!m.end && (m.end < date || (m.end === date && !!m.endedAt));
+  const medAtivo = (id, date = todayIso()) => { const m = meds.find(x => x.id === id); return !m || (!m.paused && !terminou(m, date)); };
   function proximas(horas = 12) {
     const agora = Date.now(), fim = agora + horas * 36e5, out = [], ids = new Set(notifs.map(n => n.id));
     for (const s of scheds) {
@@ -201,9 +203,9 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
         for (const hm of hms) {
           const ts = new Date(date + 'T' + hm + ':00').getTime(), id = `${s.id}_${date}_${hm.replace(':', '')}`;
           if (ts <= agora || ts > fim || ids.has(id) || !isDueLocal(s, date, hm)) continue;
-          const items = Array.isArray(s.items) ? s.items.filter(i => medAtivo(i.medId)) : [];
+          const items = Array.isArray(s.items) ? s.items.filter(i => medAtivo(i.medId, date)) : [];
           if (s.kind === 'med' && Array.isArray(s.items) && s.items.length && !items.length) continue;
-          if (s.kind === 'med' && s.medId && !medAtivo(s.medId)) continue;
+          if (s.kind === 'med' && s.medId && !medAtivo(s.medId, date)) continue;
           out.push({ id, s, date, hm, ts, items });
         }
       }
@@ -283,7 +285,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
     host.querySelectorAll('details').forEach(d => { if (openK.has(d.dataset.k)) d.open = true; });
     if (after) after(host);
   }
-  const activeMeds = () => meds.filter(m => !m.paused && (!m.end || m.end >= todayIso()) && (!m.start || m.start <= todayIso())).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt', { sensitivity: 'base' }));
+  const activeMeds = () => meds.filter(m => !m.paused && !terminou(m) && (!m.start || m.start <= todayIso())).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt', { sensitivity: 'base' }));
   function render() {
     if (!fb) return;
     const pend = notifs.filter(n => n.status === 'pending').sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
@@ -334,7 +336,7 @@ Se o texto não for uma comida ou receita, devolva só {"fora_do_tema":true}. Re
       <h2>Horários</h2>
       <div class="list" role="list" aria-label="Horários" style="margin-top:6px">${scheds.sort((a, b) => (a.label || '').localeCompare(b.label || '', 'pt', { sensitivity: 'base' })).map(s => `
         <div class="item row between" role="listitem" aria-label="${esc(s.label)}">
-          <span>${ic(s)}<b>${esc(s.label)}</b><br><span class="muted">${s.every ? `a cada ${s.every >= 60 && s.every % 60 === 0 ? s.every / 60 + ' h' : s.every + ' min'}, das ${esc(s.from)} às ${esc(s.to)}` : esc((s.times || []).join(' · '))}${schedDays(s)}${s.until ? ' · até ' + dm(s.until) : ''}${Array.isArray(s.items) && s.items.length ? '<br>' + s.items.map(i => { const m = meds.find(x => x.id === i.medId); const off = m && (m.paused || (m.end && m.end < todayIso())); return off ? `<s>${esc(i.name)}</s> <span class="pill hi">${m.paused ? 'pausado' : 'terminou'}</span>` : esc(i.name + (i.dose ? ' ' + i.dose : '')); }).join(' · ') : ''}</span></span>
+          <span>${ic(s)}<b>${esc(s.label)}</b><br><span class="muted">${s.every ? `a cada ${s.every >= 60 && s.every % 60 === 0 ? s.every / 60 + ' h' : s.every + ' min'}, das ${esc(s.from)} às ${esc(s.to)}` : esc((s.times || []).join(' · '))}${schedDays(s)}${s.until ? ' · até ' + dm(s.until) : ''}${Array.isArray(s.items) && s.items.length ? '<br>' + s.items.map(i => { const m = meds.find(x => x.id === i.medId); const off = m && (m.paused || terminou(m)); return off ? `<s>${esc(i.name)}</s> <span class="pill hi">${m.paused ? 'pausado' : 'terminou'}</span>` : esc(i.name + (i.dose ? ' ' + i.dose : '')); }).join(' · ') : ''}</span></span>
           <span class="row"${canEdit() ? '' : ' hidden'}><button class="ghost tiny" data-tog="${esc(s.id)}">${s.active ? 'Pausar' : 'Ativar'}</button><button class="tiny danger" data-del="${esc(s.id)}">Apagar</button></span>
         </div>`).join('') || '<p class="muted">Nenhum horário ainda.</p>'}</div>
       <details data-k="new" style="margin-top:10px${canEdit() ? '' : ';display:none'}"><summary>Novo horário</summary>

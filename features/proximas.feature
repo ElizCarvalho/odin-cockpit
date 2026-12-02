@@ -19,6 +19,14 @@ Funcionalidade: Próximas 12 horas e adiantar
     Quando eu volto para Hoje
     Então eu vejo esse remédio nas próximas 12 horas sem opção de adiantar
 
+  Cenário: Remédio encerrado hoje não toca mais hoje
+    Ilustração: a vitamina C foi encerrada de madrugada e ainda apareceu no lembrete da noite.
+    Dado que eu posso registrar os cuidados do Odin
+    E tem um remédio programado pra daqui a 5 horas
+    E eu encerrei esse remédio hoje
+    Quando eu volto para Hoje
+    Então esse remédio não aparece nas próximas 12 horas
+
   Cenário: Listas do formulário começam em "Selecione"
     Dado que eu posso registrar os cuidados do Odin
     E eu estou em Registrar

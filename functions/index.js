@@ -183,8 +183,9 @@ export const tick = onSchedule({ schedule: '* * * * *', timeZone: TZ, retryCount
   const scheds = await db.collection('schedule').where('active', '==', true).get();
   const due = scheds.docs.filter(d => isDue(d.data(), date, hm));
   const meds = due.length || hm === '10:00' ? new Map((await db.collection('meds').get()).docs.map(d => [d.id, d.data()])) : new Map();
-  // remédio vale no dia se existe, não está pausado, já começou e não terminou
-  const onToday = id => { const m = meds.get(id); return m && !m.paused && (!m.start || m.start <= date) && (!m.end || m.end >= date); };
+  // remédio vale no dia se existe, não está pausado, já começou e não terminou.
+  // "encerrar hoje" (endedAt) tira o remédio dos lembretes que ainda vão tocar hoje.
+  const onToday = id => { const m = meds.get(id); return m && !m.paused && (!m.start || m.start <= date) && (!m.end || m.end > date || (m.end === date && !m.endedAt)); };
   const cfg = (await db.doc('meta/notificacoes').get()).data() || {}; // o que a Elis ligou no Admin
   for (const doc of due) {
     const s = doc.data();
