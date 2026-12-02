@@ -1,6 +1,6 @@
 {
- "exportedAt": "2026-12-02T02:41:43.251Z",
- "updatedAt": 1796179133209,
+ "exportedAt": "2026-12-02T03:11:45.847Z",
+ "updatedAt": 1796180869641,
  "exams": [
   {
    "id": "17Wi06K2y46JnHEXbsbh",
@@ -1771,6 +1771,22 @@
    "_by": "[removido]",
    "_byName": "a tutora",
    "_at": 1795278352983
+  },
+  {
+   "id": "6sfMu9Whc9DK7tGBX2N2",
+   "date": "2026-12-02",
+   "time": "00:07",
+   "kind": "urina",
+   "details": {
+    "como": "com escape",
+    "cor": "clarinho",
+    "quantidade": "normal"
+   },
+   "text": "Xixi com escape, clarinho, normal.",
+   "mark": false,
+   "_by": "[removido]",
+   "_byName": "Mae",
+   "_at": 1796180868010
   },
   {
    "id": "8HQlwviDBk0bzaBMvktr",
